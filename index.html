@@ -1,0 +1,4137 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HeritageQuest | Indian Civilization & Culture</title>
+    <link rel="icon" type="image/png" href="heritagequest-icon.png">
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+    <!-- Three.js & OrbitControls -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="chronicles.css">
+</head>
+
+<body>
+
+    <!-- ================= BACKGROUND ================= -->
+
+    <div class="background-shape shape-one"></div>
+    <div class="background-shape shape-two"></div>
+
+    <!-- ================= NAVBAR ================= -->
+
+    <header class="navbar" id="mainNavbar">
+
+        <div class="nav-container">
+
+            <!-- ZONE 1: LEFT MENU BUTTON & BRAND IDENTITY -->
+            <div class="nav-brand-group">
+                <button class="nav-drawer-btn" id="menuToggle" aria-label="Open Navigation Menu" title="Explore Sections (Home, History, Timeline, Culture, Game, Knowledge, 3D World)">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="nav-brand-text">
+                    <a href="#home" class="logo">
+                        <span class="logo-text">Heritage<span>Quest</span></span>
+                    </a>
+                    <span class="nav-brand-tagline">Chronicles of Bharat</span>
+                </div>
+            </div>
+
+            <!-- ZONE 2: CENTER 3D EXPERIENCES HUB -->
+            <div class="nav-3d-cluster">
+                <button class="nav-toy-pill" id="navOpenRunnerToyBtn" title="Play 3D Historical Temple Run: Bharat Time Odyssey">
+                    <i class="fa-solid fa-person-running"></i>
+                    <span>Time Runner 3D</span>
+                    <span class="nav-pulse-badge">3D TOY</span>
+                </button>
+                <div class="chronicles-nav-container" id="chroniclesNavContainer">
+                    <button class="chronicles-nav-btn" id="openChroniclesNavBtn" aria-expanded="false" aria-haspopup="true">
+                        <i class="fa-solid fa-compass"></i> Chronicles 3D
+                        <span class="nav-pulse-badge">NEW</span>
+                        <i class="fa-solid fa-chevron-down nav-dropdown-arrow"></i>
+                    </button>
+
+                    <!-- Chronicles 3D Mega Dropdown Panel -->
+                    <div class="chronicles-nav-dropdown" id="chroniclesNavDropdown">
+                        <!-- Featured 3D Toy Runner Banner -->
+                        <div class="chronicles-drop-toy-banner" id="chroniclesDropToyBanner">
+                            <div class="toy-banner-icon">
+                                <i class="fa-solid fa-person-running"></i>
+                            </div>
+                            <div class="toy-banner-info">
+                                <div class="toy-banner-badge"><i class="fa-solid fa-bolt"></i> INTERACTIVE 3D TOY RUNNER</div>
+                                <h5>Bharat Time Odyssey (Historical Temple Run)</h5>
+                                <p>Dash across Indian history from Ancient to Modern! Authentic archaeological roads, period obstacles & dynamic era wardrobe morphing.</p>
+                            </div>
+                            <button class="toy-banner-play-btn" id="chroniclesDropToyBannerBtn">
+                                <i class="fa-solid fa-play"></i> Play 3D Runner
+                            </button>
+                        </div>
+
+                        <div class="chronicles-drop-header">
+                            <div class="drop-header-left">
+                                <span class="drop-brand-tag"><i class="fa-solid fa-cube"></i> CHRONICLES OF BHARAT 3D</span>
+                                <h4>Select Historical Era & Civilization</h4>
+                            </div>
+                            <div class="drop-header-right">
+                                <button class="chronicles-drop-lang-btn" id="chroniclesDropLangBtn" title="Toggle Language / भाषा बदलें">
+                                    <i class="fa-solid fa-language"></i> हिन्दी
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- 3 Core Historical Eras Tabs -->
+                        <div class="chronicles-drop-tabs">
+                            <button class="chronicles-drop-tab active" data-era="ancient">
+                                <i class="fa-solid fa-monument"></i>
+                                <span>Ancient History</span>
+                                <small>c. 3000 BCE – 600 CE</small>
+                            </button>
+                            <button class="chronicles-drop-tab" data-era="medieval">
+                                <i class="fa-solid fa-shield-halved"></i>
+                                <span>Medieval History</span>
+                                <small>c. 600 – 1700 CE</small>
+                            </button>
+                            <button class="chronicles-drop-tab" data-era="modern">
+                                <i class="fa-solid fa-flag"></i>
+                                <span>Modern History</span>
+                                <small>c. 1700 – 1947 CE</small>
+                            </button>
+                        </div>
+
+                        <!-- Panel 1: Ancient History (Indus Valley, Maurya, Gupta) -->
+                        <div class="chronicles-drop-panel active" data-panel="ancient">
+                            <div class="chronicles-options-grid">
+                                <div class="chronicles-drop-option" data-era-key="ancient" data-sub-key="indus">
+                                    <div class="option-badge preexisting">PREEXISTING 3D WORLD</div>
+                                    <div class="option-icon"><i class="fa-solid fa-cubes"></i></div>
+                                    <div class="option-info">
+                                        <h5>Indus Valley Civilization</h5>
+                                        <p>Mohenjo-daro citadel, Lothal tidal port, Great Bath, artisans & Harappan seals.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-play"></i> Play 3D World (Original)</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="ancient" data-sub-key="maurya">
+                                    <div class="option-badge">3D IMPERIAL CAPITAL</div>
+                                    <div class="option-icon"><i class="fa-solid fa-landmark"></i></div>
+                                    <div class="option-info">
+                                        <h5>Maurya Empire</h5>
+                                        <p>Monolithic Ashoka Lion Capital, Sanchi Stupa, Pataliputra durbar & rock edicts.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="ancient" data-sub-key="gupta">
+                                    <div class="option-badge">3D GOLDEN AGE</div>
+                                    <div class="option-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                                    <div class="option-info">
+                                        <h5>Gupta Period</h5>
+                                        <p>Nalanda International University, rustless Iron Pillar, and Aryabhata observatory.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 2: Medieval History (Chola, Delhi Sultanate, Mughal, Vijayanagara, Maratha) -->
+                        <div class="chronicles-drop-panel" data-panel="medieval">
+                            <div class="chronicles-options-grid five-items">
+                                <div class="chronicles-drop-option featured" data-era-key="medieval" data-sub-key="chola">
+                                    <div class="option-badge">12-DISTRICT SIMULATION</div>
+                                    <div class="option-icon"><i class="fa-solid fa-ship"></i></div>
+                                    <div class="option-info">
+                                        <h5>Chola Power</h5>
+                                        <p>216-ft Brihadisvara Vimana, Rajaraja I Durbar, Kaveri Eri, navy & bronze casting.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-play"></i> Enter 3D Simulation</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="medieval" data-sub-key="delhi_sultanate">
+                                    <div class="option-badge">3D SULTANATE CITADEL</div>
+                                    <div class="option-icon"><i class="fa-solid fa-mosque"></i></div>
+                                    <div class="option-info">
+                                        <h5>Delhi Sultanate</h5>
+                                        <p>72.5m fluted Qutb Minar, Alai Darwaza true arches & Quranic calligraphy.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="medieval" data-sub-key="mughal">
+                                    <div class="option-badge">3D IMPERIAL SPLENDOR</div>
+                                    <div class="option-icon"><i class="fa-solid fa-chess-rook"></i></div>
+                                    <div class="option-info">
+                                        <h5>Mughal Empire</h5>
+                                        <p>Diwan-i-Khas marble pavilion, Charbagh water canals & Peacock throne.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="medieval" data-sub-key="vijayanagara">
+                                    <div class="option-badge">3D CITY OF VICTORY</div>
+                                    <div class="option-icon"><i class="fa-solid fa-gopuram"></i></div>
+                                    <div class="option-info">
+                                        <h5>Vijayanagara Empire</h5>
+                                        <p>Hampi Monolithic Stone Chariot, Virupaksha Gopuram & diamond bazaar street.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="medieval" data-sub-key="maratha">
+                                    <div class="option-badge">3D SWARAJYA STRONGHOLD</div>
+                                    <div class="option-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                                    <div class="option-info">
+                                        <h5>Maratha Power</h5>
+                                        <p>Raigad Hill Fort bastions, saffron Bhagwa Jhanda, Rajmudra & cannons.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Panel 3: Modern History (Arrival of Foreign Companies, 1857 Revolt, Gandhi's Era) -->
+                        <div class="chronicles-drop-panel" data-panel="modern">
+                            <div class="chronicles-options-grid">
+                                <div class="chronicles-drop-option" data-era-key="modern" data-sub-key="foreign_companies">
+                                    <div class="option-badge">3D MARITIME TRADE</div>
+                                    <div class="option-icon"><i class="fa-solid fa-anchor"></i></div>
+                                    <div class="option-info">
+                                        <h5>The Arrival of Foreign Companies</h5>
+                                        <p>European 3-masted armed trading galleon, Surat port quay & spice warehouses.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="modern" data-sub-key="revolt_1857">
+                                    <div class="option-badge">3D FIRST WAR OF INDEPENDENCE</div>
+                                    <div class="option-icon"><i class="fa-solid fa-fire"></i></div>
+                                    <div class="option-info">
+                                        <h5>1857 Revolt</h5>
+                                        <p>Historic fortress gate barricades, Enfield cartridges & Rani Lakshmibai of Jhansi.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+
+                                <div class="chronicles-drop-option" data-era-key="modern" data-sub-key="gandhi">
+                                    <div class="option-badge">3D SATYAGRAHA & FREEDOM</div>
+                                    <div class="option-icon"><i class="fa-solid fa-peace"></i></div>
+                                    <div class="option-info">
+                                        <h5>Gandhi's Era</h5>
+                                        <p>Sabarmati Ashram, working 3D rotating wooden Charkha & Dandi salt march.</p>
+                                        <span class="option-cta"><i class="fa-solid fa-compass"></i> Explore 3D World</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Dropdown Footer -->
+                        <div class="chronicles-drop-footer">
+                            <span class="drop-footer-hint"><i class="fa-solid fa-person-chalkboard"></i> Bilingual 3D Guider ("Margdarshak") speaks English & हिन्दी in all worlds</span>
+                            <button class="chronicles-drop-portal-btn" id="chroniclesDropOpenHubBtn">
+                                <i class="fa-solid fa-expand"></i> Fullscreen Chronicles Hub
+                            </button>
+                        </div>
+                    </div>
+                </div><!-- /.nav-3d-cluster -->
+
+            <!-- ZONE 3: ACTIONS, PROGRESSION & 100% WORKING LOGIN -->
+            <div class="nav-actions-group">
+                <!-- Search Bar (Clean without Ctrl+K hint) -->
+                <div class="nav-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" id="globalSearchInput" placeholder="Search eras, arts, monuments..." autocomplete="off">
+                    <div class="search-results-dropdown" id="searchResults"></div>
+                </div>
+
+                <!-- Unified Explorer Progress Capsule (Level + XP + Coins) -->
+                <div class="user-progress-capsule" id="userProgressCapsule" title="Your Explorer Level, XP & Coins">
+                    <div class="user-xp-pill" id="userXPPill" title="Your Heritage Explorer XP">
+                        <span class="user-level-badge" id="userLevel">Lvl 1</span>
+                        <div class="user-xp-info">
+                            <span class="user-xp-text" id="userXP">120 XP</span>
+                            <div class="user-xp-bar-bg">
+                                <div class="user-xp-bar-fill" id="userXPBar" style="width: 20%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="capsule-divider"></div>
+                    <div class="user-coins-pill" id="userCoinsPill" title="Your Heritage Coins (Use for in-game power-ups!)">
+                        <i class="fa-solid fa-coins"></i>
+                        <span id="userCoins">50</span>
+                    </div>
+                </div>
+
+                <!-- Utilities Group (Sound, Theme, HeritageBot) -->
+                <div class="nav-utility-group">
+                    <button class="nav-icon" id="soundToggleBtn" title="Toggle game sound effects">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+
+                    <button class="nav-icon" id="darkModeBtn" title="Change theme">
+                        <i class="fa-solid fa-moon"></i>
+                    </button>
+
+                    <button class="bot-nav-btn" id="chatOpenNav" title="Chat with HeritageBot AI Guide">
+                        <i class="fa-solid fa-robot"></i>
+                        <span class="bot-nav-label">HeritageBot</span>
+                    </button>
+                </div>
+
+                <!-- 100% Working Login / User Profile Wrapper -->
+                <div class="nav-auth-wrapper" id="navAuthWrapper">
+                    <!-- State A: Logged Out (Default Guest) -->
+                    <button class="nav-login-btn" id="navLoginBtn" title="Sign in or create your Explorer Profile">
+                        <i class="fa-solid fa-arrow-right-to-bracket"></i>
+                        <span>Log In</span>
+                    </button>
+
+                    <!-- State B: Logged In (Dynamic Profile Pill) -->
+                    <div class="nav-user-pill" id="navUserPill" style="display: none;" title="Your Explorer Account">
+                        <div class="nav-avatar-wrap">
+                            <img class="user-avatar-img" id="navUserAvatar" src="" alt="Avatar">
+                            <span class="avatar-status-dot"></span>
+                        </div>
+                        <div class="user-info-brief">
+                            <span class="user-name-text" id="navUserName">Explorer</span>
+                            <span class="user-rank-sub" id="navUserRank">Novice</span>
+                        </div>
+                        <i class="fa-solid fa-chevron-down nav-user-caret"></i>
+                    </div>
+
+                    <!-- User Profile Dropdown Menu -->
+                    <div class="nav-user-dropdown" id="navUserDropdown">
+                        <div class="user-dropdown-header">
+                            <div class="dropdown-avatar-wrap">
+                                <img class="dropdown-avatar-img" id="dropdownUserAvatar" src="" alt="Avatar">
+                            </div>
+                            <div class="dropdown-user-meta">
+                                <h5 id="dropdownUserName">Explorer</h5>
+                                <span class="dropdown-user-role" id="dropdownUserRole">Royal Chronicler</span>
+                                <span class="dropdown-user-id" id="dropdownUserId">ID: #EXP-101</span>
+                            </div>
+                        </div>
+                        <div class="dropdown-progress-summary">
+                            <div class="summary-metric">
+                                <span class="metric-label">Level</span>
+                                <strong id="dropdownUserLevel">Lvl 1</strong>
+                            </div>
+                            <div class="summary-metric">
+                                <span class="metric-label">Coins</span>
+                                <strong id="dropdownUserCoins">50</strong>
+                            </div>
+                            <div class="summary-metric">
+                                <span class="metric-label">Badges</span>
+                                <strong id="dropdownUserBadges">1</strong>
+                            </div>
+                        </div>
+                        <div class="dropdown-menu-list">
+                            <button class="dropdown-menu-item" id="openPassportBtn">
+                                <i class="fa-solid fa-id-card"></i>
+                                <span>My Explorer Passport</span>
+                            </button>
+                            <button class="dropdown-menu-item" id="openEditProfileBtn">
+                                <i class="fa-solid fa-user-pen"></i>
+                                <span>Edit Profile & Avatar</span>
+                            </button>
+                            <button class="dropdown-menu-item" id="switchAccountBtn">
+                                <i class="fa-solid fa-users"></i>
+                                <span>Switch Account</span>
+                            </button>
+                            <div class="dropdown-divider"></div>
+                            <button class="dropdown-menu-item logout" id="logoutBtn">
+                                <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                                <span>Log Out</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+    </header>
+
+    <!-- ================= SLIDE-OUT LEFT NAVIGATION DRAWER ================= -->
+    <div class="nav-drawer-backdrop" id="drawerBackdrop"></div>
+    <aside class="nav-links nav-drawer" id="navLinks" aria-label="Main Navigation Drawer">
+        <div class="drawer-header">
+            <div class="drawer-brand-row">
+                <span class="drawer-brand-emblem"><i class="fa-solid fa-dharmachakra"></i></span>
+                <div class="drawer-brand-meta">
+                    <span class="drawer-brand-title">Heritage<span>Quest</span></span>
+                    <small class="drawer-brand-sub">Chronicles of Bharat</small>
+                </div>
+            </div>
+            <button class="drawer-close-btn" id="drawerCloseBtn" aria-label="Close Navigation Menu">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <div class="drawer-user-card" id="drawerUserCard">
+            <!-- Rendered dynamically by AuthManager -->
+        </div>
+
+        <!-- IN-DRAWER GLOBAL SEARCH BAR -->
+        <div class="drawer-search-wrap">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input type="text" id="drawerSearchInput" placeholder="Search eras, arts, monuments..." autocomplete="off">
+        </div>
+
+        <!-- QUICK UTILITY TOGGLES (Sound, Theme, HeritageBot) -->
+        <div class="drawer-utilities-row">
+            <button type="button" class="drawer-util-btn" id="drawerSoundBtn" title="Toggle Sound FX">
+                <i class="fa-solid fa-volume-high"></i>
+                <span>Sound: ON</span>
+            </button>
+            <button type="button" class="drawer-util-btn" id="drawerThemeBtn" title="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+                <span>Theme</span>
+            </button>
+            <button type="button" class="drawer-util-btn" id="drawerChatBtn" title="Chat with HeritageBot AI">
+                <i class="fa-solid fa-robot"></i>
+                <span>HeritageBot</span>
+            </button>
+        </div>
+
+        <!-- 3D EXPERIENCES HUB -->
+        <div class="drawer-section-title">
+            <i class="fa-solid fa-cube"></i> 3D EXPERIENCES HUB
+        </div>
+
+        <div class="drawer-3d-grid">
+            <button type="button" class="drawer-3d-card runner" id="drawerRunnerToyBtn">
+                <div class="card-icon"><i class="fa-solid fa-person-running"></i></div>
+                <div class="card-info">
+                    <strong>Time Runner 3D</strong>
+                    <small>Bharat Time Odyssey (Temple Run)</small>
+                </div>
+                <span class="drawer-card-badge">PLAY</span>
+            </button>
+
+            <button type="button" class="drawer-3d-card chronicles" id="drawerChroniclesBtn">
+                <div class="card-icon"><i class="fa-solid fa-compass"></i></div>
+                <div class="card-info">
+                    <strong>Chronicles 3D Open World</strong>
+                    <small>Indus Valley & Meluhha (3D Adventure)</small>
+                </div>
+                <span class="drawer-card-badge">EXPLORE</span>
+            </button>
+
+            <button type="button" class="drawer-3d-card era" id="drawerEraHubBtn">
+                <div class="card-icon"><i class="fa-solid fa-clock-rotate-left"></i></div>
+                <div class="card-info">
+                    <strong>Multi-Era 3D Explorer</strong>
+                    <small>Maurya, Gupta, Mughal, Maratha...</small>
+                </div>
+                <span class="drawer-card-badge">ERAS</span>
+            </button>
+
+            <button type="button" class="drawer-3d-card chola" id="drawerCholaBtn">
+                <div class="card-icon"><i class="fa-solid fa-gopuram"></i></div>
+                <div class="card-info">
+                    <strong>Chola Power 3D</strong>
+                    <small>Thanjavur Temple & Naval Empire</small>
+                </div>
+                <span class="drawer-card-badge">3D SIM</span>
+            </button>
+
+            <button type="button" class="drawer-3d-card civ" id="drawerCivBtn">
+                <div class="card-icon"><i class="fa-solid fa-archway"></i></div>
+                <div class="card-info">
+                    <strong>Civilization 3D World</strong>
+                    <small>Archaeological City Reconstructions</small>
+                </div>
+                <span class="drawer-card-badge">BUILD</span>
+            </button>
+        </div>
+
+        <!-- EXPLORE SECTIONS MENU -->
+        <div class="drawer-section-title">
+            <i class="fa-solid fa-compass"></i> EXPLORE SECTIONS
+        </div>
+
+        <nav class="drawer-nav-list">
+            <a href="#home" class="drawer-nav-item active">
+                <div class="drawer-item-icon home"><i class="fa-solid fa-house"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">Home</span>
+                    <small class="drawer-item-desc">Discover the living story of India</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+
+            <a href="#history" class="drawer-nav-item">
+                <div class="drawer-item-icon history"><i class="fa-solid fa-monument"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">History</span>
+                    <small class="drawer-item-desc">Ancient, Medieval & Modern Eras</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+
+            <a href="#timeline" class="drawer-nav-item">
+                <div class="drawer-item-icon timeline"><i class="fa-solid fa-timeline"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">Timeline</span>
+                    <small class="drawer-item-desc">Chronological Journey Across Ages</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+
+            <a href="#culture" class="drawer-nav-item">
+                <div class="drawer-item-icon culture"><i class="fa-solid fa-masks-theater"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">Culture</span>
+                    <small class="drawer-item-desc">Living Traditions, Arts & Regalia</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+
+            <a href="#games" class="drawer-nav-item">
+                <div class="drawer-item-icon games"><i class="fa-solid fa-gamepad"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">Game</span>
+                    <small class="drawer-item-desc">Interactive Quizzes & Challenges</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+
+            <a href="#knowledge" class="drawer-nav-item">
+                <div class="drawer-item-icon knowledge"><i class="fa-solid fa-lightbulb"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">Knowledge</span>
+                    <small class="drawer-item-desc">Did-You-Knows & Architecture</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+
+            <a href="#civilization-3d" class="drawer-nav-item">
+                <div class="drawer-item-icon threed"><i class="fa-solid fa-cube"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">3D World</span>
+                    <small class="drawer-item-desc">Archaeological 3D City Reconstructions</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+
+            <a href="#feedback" class="drawer-nav-item">
+                <div class="drawer-item-icon feedback"><i class="fa-solid fa-star-half-stroke"></i></div>
+                <div class="drawer-item-info">
+                    <span class="drawer-item-title">Feedback</span>
+                    <small class="drawer-item-desc">Share Your Experience & Earn +25 XP</small>
+                </div>
+                <i class="fa-solid fa-chevron-right drawer-item-arrow"></i>
+            </a>
+        </nav>
+
+        <div class="drawer-footer">
+            <span class="drawer-footer-text"><i class="fa-solid fa-shield-halved"></i> HeritageQuest &bull; Chronicles of Bharat</span>
+        </div>
+    </aside>
+
+
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content reveal">
+
+            <div class="hero-badge">
+                <i class="fa-solid fa-landmark"></i>
+                Explore India's Living Heritage
+            </div>
+
+            <h1>
+                Discover the
+                <span>Story of India</span>
+            </h1>
+
+            <p>
+                Travel through ancient civilizations, powerful empires,
+                traditional arts and interactive games to experience
+                India's rich heritage in a fun and meaningful way.
+            </p>
+
+            <div class="hero-buttons">
+
+                <button class="primary-btn chronicles-hero-btn" id="heroChroniclesBtn">
+                    <i class="fa-solid fa-person-walking-luggage"></i>
+                    Chronicles of Bharat (3D Game)
+                </button>
+
+                <button class="primary-btn" id="exploreBtn">
+                    Explore History
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <button class="secondary-btn" id="heroGameBtn">
+                    <i class="fa-solid fa-gamepad"></i>
+                    Play Games
+                </button>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <strong>5+</strong>
+                    <span>Major Eras</span>
+                </div>
+
+                <div>
+                    <strong>10+</strong>
+                    <span>Learning Games</span>
+                </div>
+
+                <div>
+                    <strong>100+</strong>
+                    <span>Heritage Facts</span>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-scroll">
+            <i class="fa-solid fa-chevron-down"></i>
+            Scroll to explore
+        </div>
+
+    </section>
+
+
+    <!-- ================= INTRODUCTION ================= -->
+
+    <section class="section intro-section">
+
+        <div class="section-heading reveal">
+
+            <span>WHY HERITAGEQUEST?</span>
+
+            <h2>
+                Learn History Through
+                <span>Experience</span>
+            </h2>
+
+            <p>
+                HeritageQuest combines historical knowledge with
+                interactive learning so that history becomes easier
+                to understand and remember.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-scroll"></i>
+                </div>
+
+                <h3>Historical Stories</h3>
+
+                <p>
+                    Explore civilizations, empires, monuments and
+                    important events from Indian history.
+                </p>
+            </article>
+
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-gamepad"></i>
+                </div>
+
+                <h3>Interactive Games</h3>
+
+                <p>
+                    Learn by solving quizzes, puzzles, memory games
+                    and historical challenges.
+                </p>
+            </article>
+
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-palette"></i>
+                </div>
+
+                <h3>Culture & Art</h3>
+
+                <p>
+                    Discover India's paintings, architecture, crafts,
+                    dance traditions and regional cultures.
+                </p>
+            </article>
+
+
+            <article class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fa-solid fa-cube"></i>
+                </div>
+
+                <h3>3D Learning</h3>
+
+                <p>
+                    Interact with simplified 3D historical environments
+                    and learn while playing.
+                </p>
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= HISTORY ================= -->
+
+    <section class="section" id="history">
+
+        <div class="section-heading reveal">
+
+            <span>HISTORY</span>
+
+            <h2>
+                Journey Through
+                <span>Indian Civilization</span>
+            </h2>
+
+            <p>
+                Select an era to explore important civilizations,
+                rulers, monuments and achievements.
+            </p>
+
+        </div>
+
+
+        <div class="filter-buttons period-buttons">
+
+            <button class="period-btn active" data-period="all">
+                All
+            </button>
+
+            <button class="period-btn" data-period="ancient">
+                Ancient
+            </button>
+
+            <button class="period-btn" data-period="medieval">
+                Medieval
+            </button>
+
+            <button class="period-btn" data-period="modern">
+                Modern
+            </button>
+
+        </div>
+
+
+        <div class="history-grid">
+
+
+            <!-- INDUS -->
+
+            <article class="history-card" data-period="ancient">
+
+                <div class="history-image" onclick="window.openInfo('indus')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Mohenjo-daro.jpg?width=1200"
+                        alt="Mohenjo-daro ruins"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Ancient</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>c. 2600–1900 BCE</small>
+
+                    <h3>Indus Valley Civilization</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-water"></i> Mohenjo-daro • Great Bath • Urban Grid
+                    </div>
+
+                    <p>
+                        Famous for planned cities, drainage systems,
+                        brick architecture and the Great Bath.
+                    </p>
+
+                    <button class="learn-btn" data-info="indus">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- MAURYA -->
+
+            <article class="history-card" data-period="ancient">
+
+                <div class="history-image" onclick="window.openInfo('maurya')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Sarnath_capital.jpg?width=1200"
+                        alt="Lion Capital of Ashoka"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Ancient</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>c. 322–185 BCE</small>
+
+                    <h3>Maurya Empire</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-crown"></i> Chandragupta • Ashoka • Sarnath Capital
+                    </div>
+
+                    <p>
+                        A major ancient Indian empire associated with
+                        Chandragupta Maurya and Emperor Ashoka.
+                    </p>
+
+                    <button class="learn-btn" data-info="maurya">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- GUPTA -->
+
+            <article class="history-card" data-period="ancient">
+
+                <div class="history-image" onclick="window.openInfo('gupta')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Udayagiri_Caves_1.jpg?width=1200"
+                        alt="Udayagiri caves"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Ancient</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>4th–6th century CE</small>
+
+                    <h3>Gupta Period</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-star"></i> Golden Age • Aryabhata • Classical Arts
+                    </div>
+
+                    <p>
+                        Known for achievements in mathematics, astronomy,
+                        literature, sculpture and architecture.
+                    </p>
+
+                    <button class="learn-btn" data-info="gupta">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- CHOLA -->
+
+            <article class="history-card" data-period="medieval">
+
+                <div class="history-image" onclick="window.openInfo('chola')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Brihadisvara_Temple,_Thanjavur.jpg?width=1200"
+                        alt="Brihadisvara Temple"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Medieval</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>9th–13th century CE</small>
+
+                    <h3>Chola Power</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-gopuram"></i> Rajaraja I • Brihadisvara • Bronze Nataraja
+                    </div>
+
+                    <p>
+                        Remembered for temple architecture, bronze
+                        sculpture, administration and maritime influence.
+                    </p>
+
+                    <button class="learn-btn" data-info="chola">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- SULTANATE -->
+
+            <article class="history-card" data-period="medieval">
+
+                <div class="history-image" onclick="window.openInfo('sultanate')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Qutb_Minar_01.jpg?width=1200"
+                        alt="Qutub Minar"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Medieval</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>1206–1526 CE</small>
+
+                    <h3>Delhi Sultanate</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-monument"></i> Qutub Minar • Indo-Islamic Architecture
+                    </div>
+
+                    <p>
+                        A series of dynasties that ruled large parts
+                        of the Indian subcontinent.
+                    </p>
+
+                    <button class="learn-btn" data-info="sultanate">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- VIJAYANAGARA -->
+
+            <article class="history-card" data-period="medieval">
+
+                <div class="history-image" onclick="window.openInfo('vijayanagara')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Hampi_Virupaksha_Temple.jpg?width=1200"
+                        alt="Hampi"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Medieval</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>1336–1646 CE</small>
+
+                    <h3>Vijayanagara Empire</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-gem"></i> Hampi • Krishnadevaraya • Stone Chariot
+                    </div>
+
+                    <p>
+                        A powerful South Indian empire famous for Hampi,
+                        temples, markets and cultural achievements.
+                    </p>
+
+                    <button class="learn-btn" data-info="vijayanagara">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- MUGHAL -->
+
+            <article class="history-card" data-period="medieval">
+
+                <div class="history-image" onclick="window.openInfo('mughal')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Agra_Fort,_Agra.jpg?width=1200"
+                        alt="Agra Fort"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Medieval</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>1526–1857 CE</small>
+
+                    <h3>Mughal Empire</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-chess-rook"></i> Agra Fort • Taj Mahal • Synthesis of Art
+                    </div>
+
+                    <p>
+                        Known for architecture, gardens, miniature painting,
+                        administration and cultural synthesis.
+                    </p>
+
+                    <button class="learn-btn" data-info="mughal">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- MARATHA -->
+
+            <article class="history-card" data-period="medieval">
+
+                <div class="history-image" onclick="window.openInfo('maratha')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/Raigad_Fort_entrance.jpg?width=1200"
+                        alt="Raigad Fort"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Medieval</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>17th–19th century</small>
+
+                    <h3>Maratha Power</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-shield-halved"></i> Chhatrapati Shivaji • Raigad • Hill Citadels
+                    </div>
+
+                    <p>
+                        Remembered for Shivaji Maharaj, fort architecture,
+                        administration and the Maratha Confederacy.
+                    </p>
+
+                    <button class="learn-btn" data-info="maratha">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+
+            <!-- MODERN -->
+
+            <article class="history-card" data-period="modern">
+
+                <div class="history-image" onclick="window.openInfo('modern')">
+                    <img
+                        src="https://commons.wikimedia.org/wiki/Special:FilePath/India_Gate,_New_Delhi.jpg?width=1200"
+                        alt="India Gate"
+                        onerror="this.style.opacity='0'; this.parentElement.classList.add('img-fallback');">
+
+                    <span class="era-label">Modern</span>
+                </div>
+
+                <div class="history-content">
+
+                    <small>1857–Present</small>
+
+                    <h3>Modern India</h3>
+
+                    <div class="history-pill">
+                        <i class="fa-solid fa-flag"></i> Freedom Movement • Constitution • Republic
+                    </div>
+
+                    <p>
+                        Explore India's freedom movement, independence,
+                        constitution and journey as a republic.
+                    </p>
+
+                    <button class="learn-btn" data-info="modern">
+                        Learn More
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                </div>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= TIMELINE ================= -->
+
+    <section class="section timeline-section" id="timeline">
+
+        <div class="section-heading reveal">
+
+            <span>INTERACTIVE CHRONOLOGY</span>
+
+            <h2>
+                5,000 Years of
+                <span>Indian Civilization</span>
+            </h2>
+
+            <p>
+                Journey through 11 defining historical eras—from prehistoric rock art to our modern republic.
+                Select an era to explore milestones, monuments, artifacts, and launch 3D learning experiences.
+            </p>
+
+        </div>
+
+        <div id="timelineContainer" class="reveal"></div>
+
+    </section>
+
+
+    <!-- ================= CULTURE ================= -->
+
+    <section class="section culture-section" id="culture">
+
+        <div class="section-heading reveal">
+
+            <span>CULTURE</span>
+
+            <h2>
+                India's
+                <span>Creative Heritage</span>
+            </h2>
+
+            <p>
+                Discover traditional art, architecture and crafts
+                from different regions of India.
+            </p>
+
+        </div>
+
+
+        <div class="filter-buttons culture-filters">
+
+            <button class="culture-filter active" data-region="all">
+                All
+            </button>
+
+            <button class="culture-filter" data-region="north">
+                North
+            </button>
+
+            <button class="culture-filter" data-region="south">
+                South
+            </button>
+
+            <button class="culture-filter" data-region="east">
+                East
+            </button>
+
+            <button class="culture-filter" data-region="west">
+                West
+            </button>
+
+            <button class="culture-filter" data-region="central">
+                Central
+            </button>
+
+            <button class="culture-filter" data-region="northeast">
+                Northeast
+            </button>
+
+        </div>
+
+
+        <div class="culture-grid">
+
+
+            <article class="culture-card reveal" data-region="east">
+
+                <div class="culture-icon">🎨</div>
+
+                <h3>Madhubani Painting</h3>
+
+                <p>
+                    A traditional painting style associated with Bihar,
+                    known for vibrant colors and detailed patterns.
+                </p>
+
+                <button class="culture-info-btn" data-info="madhubani">
+                    Discover
+                </button>
+
+            </article>
+
+
+            <article class="culture-card reveal" data-region="south">
+
+                <div class="culture-icon">🛕</div>
+
+                <h3>South Indian Temple Art</h3>
+
+                <p>
+                    Explore magnificent temples, sculptures,
+                    gopurams and stone craftsmanship.
+                </p>
+
+                <button class="culture-info-btn" data-info="temple">
+                    Discover
+                </button>
+
+            </article>
+
+
+            <article class="culture-card reveal" data-region="west">
+
+                <div class="culture-icon">🎨</div>
+
+                <h3>Warli Art</h3>
+
+                <p>
+                    A tribal art tradition using simple geometric
+                    forms to depict everyday life.
+                </p>
+
+                <button class="culture-info-btn" data-info="warli">
+                    Discover
+                </button>
+
+            </article>
+
+
+            <article class="culture-card reveal" data-region="north">
+
+                <div class="culture-icon">🧵</div>
+
+                <h3>Kashmiri Crafts</h3>
+
+                <p>
+                    Famous for carpets, embroidery, papier-mâché
+                    and detailed handicrafts.
+                </p>
+
+                <button class="culture-info-btn" data-info="kashmir">
+                    Discover
+                </button>
+
+            </article>
+
+
+            <article class="culture-card reveal" data-region="central">
+
+                <div class="culture-icon">🖌️</div>
+
+                <h3>Gond Art</h3>
+
+                <p>
+                    A tribal art tradition known for patterned
+                    depictions of animals, nature and stories.
+                </p>
+
+                <button class="culture-info-btn" data-info="gond">
+                    Discover
+                </button>
+
+            </article>
+
+
+            <article class="culture-card reveal" data-region="northeast">
+
+                <div class="culture-icon">🌿</div>
+
+                <h3>Northeastern Traditions</h3>
+
+                <p>
+                    Discover indigenous textiles, crafts, festivals
+                    and cultural traditions of Northeast India.
+                </p>
+
+                <button class="culture-info-btn" data-info="northeast">
+                    Discover
+                </button>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= GAMES ================= -->
+
+    <section class="section games-section" id="games">
+
+        <div class="section-heading reveal">
+
+            <span>LEARN BY PLAYING</span>
+
+            <h2>
+                Interactive
+                <span>Heritage Games</span>
+            </h2>
+
+            <p>
+                Play, explore and learn about Indian history through
+                quizzes, puzzles and interactive 3D experiences.
+            </p>
+
+        </div>
+
+
+        <!-- GAME FILTER -->
+
+        <div class="game-filter-area">
+
+            <div class="filter-group">
+
+                <label for="gamePeriodFilter">
+                    Historical Period
+                </label>
+
+                <select id="gamePeriodFilter">
+
+                    <option value="all">All Periods</option>
+                    <option value="ancient">Ancient</option>
+                    <option value="medieval">Medieval</option>
+                    <option value="modern">Modern</option>
+
+                </select>
+
+            </div>
+
+
+            <div class="filter-group">
+
+                <label for="gameTypeFilter">
+                    Game Type
+                </label>
+
+                <select id="gameTypeFilter">
+
+                    <option value="all">All Games</option>
+                    <option value="quiz">Quiz</option>
+                    <option value="3d">3D Game</option>
+                    <option value="memory">Memory</option>
+                    <option value="royal">Dress Game</option>
+
+                </select>
+
+            </div>
+
+
+            <button id="resetGameFilters" class="reset-filter">
+                <i class="fa-solid fa-rotate-left"></i>
+                Reset
+            </button>
+
+        </div>
+
+
+        <!-- ================= GAMIFICATION HUB ================= -->
+
+        <div class="gamification-hub reveal" id="gamificationHub">
+
+            <div class="hub-header">
+
+                <div class="hub-profile">
+                    <div class="hub-avatar">🏛️</div>
+                    <div>
+                        <div class="hub-badge-rank" id="hubPlayerTitle">Novice Explorer</div>
+                        <h3 class="hub-player-name">Heritage Quest Scholar Hub</h3>
+                    </div>
+                </div>
+
+                <div class="hub-quick-stats">
+
+                    <div class="hub-stat-item">
+                        <small>LEVEL</small>
+                        <strong id="hubLevel">Level 1</strong>
+                    </div>
+
+                    <div class="hub-stat-item">
+                        <small>COIN VAULT</small>
+                        <strong class="coins-gold"><i class="fa-solid fa-coins"></i> <span id="hubCoins">50</span></strong>
+                    </div>
+
+                    <div class="hub-stat-item">
+                        <small>GAMES PLAYED</small>
+                        <strong id="hubGamesPlayed">0</strong>
+                    </div>
+
+                    <div class="hub-stat-item">
+                        <small>WIN STREAK</small>
+                        <strong id="hubStreak">0 🔥</strong>
+                    </div>
+
+                    <div class="hub-stat-item">
+                        <small>MASTERY</small>
+                        <strong id="hubMastery">0%</strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- XP Progression Bar -->
+            <div class="hub-xp-section">
+                <div class="hub-xp-labels">
+                    <span><i class="fa-solid fa-bolt"></i> Explorer Rank Progression</span>
+                    <span id="hubXPText">0 / 100 XP to next level</span>
+                </div>
+                <div class="hub-xp-bar-bg">
+                    <div class="hub-xp-bar-fill" id="hubXPBar" style="width: 20%;"></div>
+                </div>
+            </div>
+
+            <!-- In-Game Power-Ups / Perks Tray -->
+            <div class="hub-perks-tray">
+                <span class="perks-tray-title"><i class="fa-solid fa-wand-magic-sparkles"></i> Power-Up Inventory:</span>
+                <div class="hub-perk-badge" title="50:50 Hint: Removes 2 wrong answers in quizzes and 3D tasks">
+                    <i class="fa-solid fa-lightbulb"></i> Hints: <strong id="perkCountHints">2</strong>
+                    <button class="buy-perk-mini-btn" onclick="window.progressManager?.buyPerk('hints')" title="Buy 1 Hint for 10 coins">+1 (10🪙)</button>
+                </div>
+                <div class="hub-perk-badge" title="Extra Life: Protects against wrong answers">
+                    <i class="fa-solid fa-shield-halved"></i> Lives: <strong id="perkCountLives">1</strong>
+                    <button class="buy-perk-mini-btn" onclick="window.progressManager?.buyPerk('lives')" title="Buy 1 Life for 15 coins">+1 (15🪙)</button>
+                </div>
+                <div class="hub-perk-badge" title="Time Boost: Adds 30 seconds to any game timer">
+                    <i class="fa-solid fa-hourglass-half"></i> +30s: <strong id="perkCountTime">1</strong>
+                    <button class="buy-perk-mini-btn" onclick="window.progressManager?.buyPerk('timeBoosts')" title="Buy 1 Time Boost for 15 coins">+1 (15🪙)</button>
+                </div>
+                <div class="hub-perk-badge" title="Question Skip: Auto-solves current task with full points">
+                    <i class="fa-solid fa-forward-step"></i> Skips: <strong id="perkCountSkips">0</strong>
+                    <button class="buy-perk-mini-btn" onclick="window.progressManager?.buyPerk('skips')" title="Buy 1 Skip for 20 coins">+1 (20🪙)</button>
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="games-grid" id="gamesGrid">
+
+            <!-- ================= FLAGSHIP 3D GAME ================= -->
+            <article class="game-card game-card-featured game-card-3d reveal"
+                data-period="all"
+                data-type="3d">
+
+                <div class="game-card-banner banner-chronicles">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip tag-featured"><i class="fa-solid fa-crown"></i> FLAGSHIP 3D</span>
+                        <span class="banner-tag-chip tag-period"><i class="fa-solid fa-globe"></i> All Eras</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🧭
+                    </div>
+                    <div class="banner-live-pill">
+                        <span class="live-blink-dot"></span> OPEN WORLD RPG
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-3d"><i class="fa-solid fa-cube"></i> 3D ADVENTURE</span>
+                        <span class="card-reward-pill reward-gold"><i class="fa-solid fa-award"></i> +150 XP • 50🪙</span>
+                    </div>
+
+                    <h3>Chronicles of Bharat: Journey Through Time</h3>
+
+                    <p>
+                        Walk through ancient civilizations in 3rd-person 3D! Interact with living NPCs, inspect relics in 360°, and unlock history.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-person-walking"></i> 3rd Person</span>
+                        <span><i class="fa-solid fa-volume-high"></i> Voice Audio</span>
+                        <span><i class="fa-solid fa-rotate"></i> 360° Toy</span>
+                    </div>
+
+                    <button class="play-3d-btn play-chronicles-card-btn" id="gridChroniclesBtn">
+                        <i class="fa-solid fa-compass"></i>
+                        Play 3D Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 1. ANCIENT INDIA QUIZ ================= -->
+            <article class="game-card reveal"
+                data-period="ancient"
+                data-type="quiz">
+
+                <div class="game-card-banner banner-civilization">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-clock-rotate-left"></i> 2600 BCE</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-gauge-high"></i> Medium</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🏺
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag"><i class="fa-solid fa-circle-question"></i> HISTORICAL QUIZ</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +50 XP • 15🪙</span>
+                    </div>
+
+                    <h3>Ancient India Challenge</h3>
+
+                    <p>
+                        Master the secrets of Bronze Age city planning, Vedic philosophy, and ancient empires.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 2 Mins</span>
+                        <span><i class="fa-solid fa-bullseye"></i> 5 Challenges</span>
+                    </div>
+
+                    <button class="play-btn" data-game="civilization">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 2. ANCIENT PUZZLE ================= -->
+            <article class="game-card reveal"
+                data-period="ancient"
+                data-type="quiz">
+
+                <div class="game-card-banner banner-puzzle">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-key"></i> Decryption</span>
+                        <span class="banner-tag-chip tag-diff diff-hard"><i class="fa-solid fa-fire"></i> Hard</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🧩
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag"><i class="fa-solid fa-puzzle-piece"></i> LOGIC PUZZLE</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +75 XP • 20🪙</span>
+                    </div>
+
+                    <h3>Ancient Archaeological Puzzle</h3>
+
+                    <p>
+                        Decipher cryptic historical clues, connect timeline milestones, and solve Bronze Age enigmas.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 3 Mins</span>
+                        <span><i class="fa-solid fa-brain"></i> Deduction</span>
+                    </div>
+
+                    <button class="play-btn" data-game="puzzle">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 3. ARTIFACT DETECTIVE ================= -->
+            <article class="game-card reveal"
+                data-period="ancient"
+                data-type="quiz">
+
+                <div class="game-card-banner banner-artifact-quiz">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-trowel"></i> Excavation</span>
+                        <span class="banner-tag-chip tag-diff diff-easy"><i class="fa-solid fa-seedling"></i> Easy</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🔍
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag"><i class="fa-solid fa-magnifying-glass"></i> RELIC SEARCH</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +50 XP • 15🪙</span>
+                    </div>
+
+                    <h3>Artifact Detective</h3>
+
+                    <p>
+                        Examine unearthed relics, deduce their crafting materials, and uncover what they tell us about the past.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 2 Mins</span>
+                        <span><i class="fa-solid fa-gem"></i> Relic Clues</span>
+                    </div>
+
+                    <button class="play-btn" data-game="artifact">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 4. DRESS THE ROYAL ================= -->
+            <article class="game-card reveal"
+                data-period="medieval"
+                data-type="royal">
+
+                <div class="game-card-banner banner-royal-dress">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-crown"></i> Darbar</span>
+                        <span class="banner-tag-chip tag-diff diff-easy"><i class="fa-solid fa-wand-magic-sparkles"></i> Stylist</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        👑
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-royal"><i class="fa-solid fa-shirt"></i> DRESS GAME</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +60 XP • 20🪙</span>
+                    </div>
+
+                    <h3>Dress the Royal Character</h3>
+
+                    <p>
+                        Select traditional royal clothing, turbans, and regalia to craft authentic historical dynastic ensembles.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 2 Mins</span>
+                        <span><i class="fa-solid fa-vest"></i> Imperial Wardrobe</span>
+                    </div>
+
+                    <button class="play-btn" data-game="royal">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 5. MONUMENT EXPLORER ================= -->
+            <article class="game-card reveal"
+                data-period="medieval"
+                data-type="quiz">
+
+                <div class="game-card-banner banner-monument-quiz">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-landmark"></i> Architecture</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-gauge-high"></i> Medium</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🏰
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag"><i class="fa-solid fa-archway"></i> ARCHITECTURE</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +65 XP • 18🪙</span>
+                    </div>
+
+                    <h3>Monument Explorer</h3>
+
+                    <p>
+                        Match India's world-famous forts, palaces, and rock-cut wonders with their dynasties and historical periods.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 3 Mins</span>
+                        <span><i class="fa-solid fa-monument"></i> UNESCO Sites</span>
+                    </div>
+
+                    <button class="play-btn" data-game="monument">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 6. SYMBOLS OF INDIA ================= -->
+            <article class="game-card reveal"
+                data-period="ancient"
+                data-type="quiz">
+
+                <div class="game-card-banner banner-symbols-quiz">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-sun"></i> Emblems</span>
+                        <span class="banner-tag-chip tag-diff diff-easy"><i class="fa-solid fa-seedling"></i> Easy</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🦁
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag"><i class="fa-solid fa-shield"></i> SACRED ICONS</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +45 XP • 12🪙</span>
+                    </div>
+
+                    <h3>Symbols of India</h3>
+
+                    <p>
+                        Learn about important symbols connected with India's heritage, including the Lion Capital and Ashoka Chakra.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 2 Mins</span>
+                        <span><i class="fa-solid fa-dharmachakra"></i> Sacred Icons</span>
+                    </div>
+
+                    <button class="play-btn" data-game="symbols">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 7. TRADITIONAL ART ================= -->
+            <article class="game-card reveal"
+                data-period="medieval"
+                data-type="quiz">
+
+                <div class="game-card-banner banner-art-quiz">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-palette"></i> Folk & Classical</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-gauge-high"></i> Medium</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🎨
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag"><i class="fa-solid fa-paintbrush"></i> ART CHALLENGE</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +55 XP • 15🪙</span>
+                    </div>
+
+                    <h3>Traditional Art Challenge</h3>
+
+                    <p>
+                        Test your knowledge of Madhubani, Warli, Tanjore, and miniature paintings across India's artistic traditions.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 2 Mins</span>
+                        <span><i class="fa-solid fa-paint-roller"></i> 6 Art Styles</span>
+                    </div>
+
+                    <button class="play-btn" data-game="painting">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 8. FREEDOM JOURNEY ================= -->
+            <article class="game-card reveal"
+                data-period="modern"
+                data-type="quiz">
+
+                <div class="game-card-banner banner-freedom-quiz">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-flag"></i> 1857 – 1947</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-gauge-high"></i> Medium</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🇮🇳
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag"><i class="fa-solid fa-dove"></i> FREEDOM STRUGGLE</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +70 XP • 20🪙</span>
+                    </div>
+
+                    <h3>Freedom Journey</h3>
+
+                    <p>
+                        Explore important events and personalities of India's freedom movement, from early revolts to Independence.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 3 Mins</span>
+                        <span><i class="fa-solid fa-fire-flame-curved"></i> Swaraj Quest</span>
+                    </div>
+
+                    <button class="play-btn" data-game="freedom">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 9. HERITAGE MEMORY ================= -->
+            <article class="game-card reveal"
+                data-period="all"
+                data-type="memory">
+
+                <div class="game-card-banner banner-memory-quiz">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-brain"></i> Memory Matrix</span>
+                        <span class="banner-tag-chip tag-diff diff-easy"><i class="fa-solid fa-layer-group"></i> 3 Modes</span>
+                    </div>
+                    <div class="game-card-icon banner-icon">
+                        🧠
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-memory"><i class="fa-solid fa-clone"></i> MEMORY GAME</span>
+                        <span class="card-reward-pill"><i class="fa-solid fa-coins"></i> +80 XP • 25🪙</span>
+                    </div>
+
+                    <h3>Heritage Memory</h3>
+
+                    <p>
+                        Match pairs of Indian heritage symbols, improve historical retention, and set your highest streak.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hourglass-half"></i> 2 Mins</span>
+                        <span><i class="fa-solid fa-sliders"></i> Easy / Med / Hard</span>
+                    </div>
+
+                    <button class="play-btn" data-game="memory">
+                        <i class="fa-solid fa-play"></i>
+                        Play Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 10. 3D HARAPPAN CITY ================= -->
+            <article class="game-card game-card-3d reveal"
+                data-period="ancient"
+                data-type="3d">
+
+                <div class="game-card-banner banner-3d-city">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-cube"></i> Interactive 3D</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-cubes"></i> Builder</span>
+                    </div>
+                    <div class="three-d-card-preview city-preview">
+                        <div class="mini-house"></div>
+                        <div class="mini-road"></div>
+                        <div class="mini-bath"></div>
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-3d"><i class="fa-solid fa-city"></i> 3D CITY BUILDER</span>
+                        <span class="card-reward-pill reward-3d"><i class="fa-solid fa-trophy"></i> +100 XP • 30🪙</span>
+                    </div>
+
+                    <h3>Build the Harappan City</h3>
+
+                    <p>
+                        Place houses, roads, wells and covered drains to engineer an authentic Bronze Age Harappan settlement.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-cubes"></i> 3D Placement</span>
+                        <span><i class="fa-solid fa-faucet-drip"></i> Sanitation</span>
+                    </div>
+
+                    <button class="play-3d-btn" data-3d="city">
+                        <i class="fa-solid fa-cube"></i>
+                        Play 3D Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 11. 3D GREAT BATH ================= -->
+            <article class="game-card game-card-3d reveal"
+                data-period="ancient"
+                data-type="3d">
+
+                <div class="game-card-banner banner-3d-bath">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-cube"></i> Interactive 3D</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-wrench"></i> Restorer</span>
+                    </div>
+                    <div class="three-d-card-preview bath-preview">
+                        <div class="bath-water"></div>
+                        <div class="bath-step"></div>
+                        <div class="bath-wall"></div>
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-3d"><i class="fa-solid fa-water"></i> 3D RESTORATION</span>
+                        <span class="card-reward-pill reward-3d"><i class="fa-solid fa-trophy"></i> +100 XP • 30🪙</span>
+                    </div>
+
+                    <h3>Restore the Great Bath</h3>
+
+                    <p>
+                        Reconstruct important parts of the Great Bath and discover ancient waterproof bitumen engineering.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-water"></i> Water Physics</span>
+                        <span><i class="fa-solid fa-stairs"></i> Colonnade Steps</span>
+                    </div>
+
+                    <button class="play-3d-btn" data-3d="bath">
+                        <i class="fa-solid fa-cube"></i>
+                        Play 3D Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 12. 3D TEMPLE BUILDER ================= -->
+            <article class="game-card game-card-3d reveal"
+                data-period="medieval"
+                data-type="3d">
+
+                <div class="game-card-banner banner-3d-temple">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-cube"></i> Interactive 3D</span>
+                        <span class="banner-tag-chip tag-diff diff-hard"><i class="fa-solid fa-gopuram"></i> Vastu</span>
+                    </div>
+                    <div class="three-d-card-preview temple-preview">
+                        <div class="temple-base"></div>
+                        <div class="temple-pillar"></div>
+                        <div class="temple-tower"></div>
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-3d"><i class="fa-solid fa-gopuram"></i> 3D ARCHITECTURE</span>
+                        <span class="card-reward-pill reward-3d"><i class="fa-solid fa-trophy"></i> +120 XP • 35🪙</span>
+                    </div>
+
+                    <h3>Build an Ancient Temple</h3>
+
+                    <p>
+                        Build a simplified temple by assembling the Adhisthana plinth, carved Mandapa pillars, and towering Shikhara.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-building-columns"></i> Mandapa</span>
+                        <span><i class="fa-solid fa-sun"></i> Kalasha Finial</span>
+                    </div>
+
+                    <button class="play-3d-btn" data-3d="temple">
+                        <i class="fa-solid fa-cube"></i>
+                        Play 3D Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 13. 3D FORT EXPLORER ================= -->
+            <article class="game-card game-card-3d reveal"
+                data-period="medieval"
+                data-type="3d">
+
+                <div class="game-card-banner banner-3d-fort">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-cube"></i> Interactive 3D</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-shield-halved"></i> Defense</span>
+                    </div>
+                    <div class="three-d-card-preview fort-preview">
+                        <div class="fort-wall"></div>
+                        <div class="fort-tower"></div>
+                        <div class="fort-gate"></div>
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-3d"><i class="fa-solid fa-shield"></i> 3D FORTRESS</span>
+                        <span class="card-reward-pill reward-3d"><i class="fa-solid fa-trophy"></i> +90 XP • 25🪙</span>
+                    </div>
+
+                    <h3>Historic Fort Explorer</h3>
+
+                    <p>
+                        Explore a 3D fort, discover stone ramparts, spiked elephant-proof gateways, and defensive towers.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-dungeon"></i> Fort Gates</span>
+                        <span><i class="fa-solid fa-chess-rook"></i> Watchtowers</span>
+                    </div>
+
+                    <button class="play-3d-btn" data-3d="fort">
+                        <i class="fa-solid fa-cube"></i>
+                        Play 3D Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 14. 3D ARTIFACT HUNT ================= -->
+            <article class="game-card game-card-3d reveal"
+                data-period="ancient"
+                data-type="3d">
+
+                <div class="game-card-banner banner-3d-artifact">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-cube"></i> Interactive 3D</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-rotate"></i> 360° View</span>
+                    </div>
+                    <div class="three-d-card-preview artifact-preview">
+                        <div class="artifact-pot"></div>
+                        <div class="artifact-light"></div>
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-3d"><i class="fa-solid fa-eye"></i> 3D EXCAVATION</span>
+                        <span class="card-reward-pill reward-3d"><i class="fa-solid fa-trophy"></i> +95 XP • 25🪙</span>
+                    </div>
+
+                    <h3>Archaeological Artifact Hunt</h3>
+
+                    <p>
+                        Search an excavation site, rotate 3D relics, and identify historical steatite seals and sacred bronzes.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-hand-pointer"></i> Raycasting</span>
+                        <span><i class="fa-solid fa-camera"></i> OrbitControls</span>
+                    </div>
+
+                    <button class="play-3d-btn" data-3d="artifact">
+                        <i class="fa-solid fa-cube"></i>
+                        Play 3D Game
+                    </button>
+                </div>
+
+            </article>
+
+
+            <!-- ================= 15. 3D ROYAL COURT ================= -->
+            <article class="game-card game-card-3d reveal"
+                data-period="medieval"
+                data-type="3d">
+
+                <div class="game-card-banner banner-3d-court">
+                    <div class="banner-glow-orb"></div>
+                    <div class="banner-top-tags">
+                        <span class="banner-tag-chip"><i class="fa-solid fa-cube"></i> Interactive 3D</span>
+                        <span class="banner-tag-chip tag-diff diff-med"><i class="fa-solid fa-chess-king"></i> Darbar</span>
+                    </div>
+                    <div class="three-d-card-preview court-preview">
+                        <div class="court-floor"></div>
+                        <div class="court-pillar left"></div>
+                        <div class="court-pillar right"></div>
+                        <div class="court-seat"></div>
+                    </div>
+                </div>
+
+                <div class="game-card-body">
+                    <div class="card-meta-row">
+                        <span class="game-tag tag-3d"><i class="fa-solid fa-crown"></i> 3D ROYAL COURT</span>
+                        <span class="card-reward-pill reward-3d"><i class="fa-solid fa-trophy"></i> +90 XP • 25🪙</span>
+                    </div>
+
+                    <h3>Explore the Royal Court</h3>
+
+                    <p>
+                        Explore a simplified royal court, discover thrones and ceremonial objects connected with medieval darbar life.
+                    </p>
+
+                    <div class="card-features-chips">
+                        <span><i class="fa-solid fa-chair"></i> Throne Room</span>
+                        <span><i class="fa-solid fa-gem"></i> Royal Artifacts</span>
+                    </div>
+
+                    <button class="play-3d-btn" data-3d="court">
+                        <i class="fa-solid fa-cube"></i>
+                        Play 3D Game
+                    </button>
+                </div>
+
+            </article>
+
+        </div>
+
+
+        <div class="no-games" id="noGames">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <h3>No games found</h3>
+            <p>Try another filter.</p>
+        </div>
+
+    </section>
+
+
+    <!-- ================= 3D CIVILIZATION ================= -->
+
+    <section class="section civilization-section" id="civilization-3d">
+
+        <div class="three-d-layout">
+
+            <div class="three-d-intro reveal">
+
+                <span>IMMERSIVE LEARNING</span>
+
+                <h2>
+                    Explore India's
+                    <span>3D Civilization World</span>
+                </h2>
+
+                <p>
+                    Enter an interactive historical environment where
+                    you can explore civilizations and answer questions
+                    while interacting with a 3D world.
+                </p>
+
+                <div class="three-d-features">
+
+                    <div>
+                        <i class="fa-solid fa-hand-pointer"></i>
+                        <strong>Interact</strong>
+                        <small>Click historical objects</small>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-lightbulb"></i>
+                        <strong>Learn</strong>
+                        <small>Discover historical facts</small>
+                    </div>
+
+                    <div>
+                        <i class="fa-solid fa-trophy"></i>
+                        <strong>Score</strong>
+                        <small>Complete challenges</small>
+                    </div>
+
+                </div>
+
+                <div class="three-d-cta-row">
+                    <button class="primary-btn toy-runner-cta-btn" id="openRunnerSectionBtn">
+                        <i class="fa-solid fa-person-running"></i>
+                        Play Bharat Time Runner (3D Toy)
+                        <span class="toy-pulse-tag">TEMPLE RUN</span>
+                    </button>
+                    <button class="primary-btn chronicles-main-btn" id="openChroniclesWorldBtn">
+                        <i class="fa-solid fa-person-walking"></i>
+                        Chronicles of Bharat (3D Open World)
+                    </button>
+                    <button class="secondary-btn" id="open3DGame">
+                        <i class="fa-solid fa-cube"></i>
+                        3D Builders & Mini-Games
+                    </button>
+                </div>
+
+            </div>
+
+
+            <div class="three-d-preview reveal">
+
+                <div class="preview-label">
+                    <i class="fa-solid fa-cube"></i>
+                    INTERACTIVE 3D
+                </div>
+
+                <div class="preview-platform">
+
+                    <div class="preview-center">
+                        <div class="preview-monument"></div>
+                    </div>
+
+                    <div class="preview-ring ring-one"></div>
+                    <div class="preview-ring ring-two"></div>
+
+                    <div class="preview-node node-one">🏺</div>
+                    <div class="preview-node node-two">🦁</div>
+                    <div class="preview-node node-three">🛕</div>
+                    <div class="preview-node node-four">🏰</div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- ================= INTERACTIVE 3D TOY SUBSECTION ================= -->
+        <div class="three-d-toy-showcase reveal" id="bharat-runner-toy-showcase">
+            <div class="toy-showcase-header">
+                <div class="toy-showcase-badge">
+                    <i class="fa-solid fa-bolt"></i> FEATURED INTERACTIVE 3D TOY
+                </div>
+                <h3>Bharat Time Odyssey <span>(काल धावक 3D)</span></h3>
+                <p>An endless 3D Temple Run adventure through India’s greatest historical civilizations. Sprint across authentic archaeological roads, leap over period obstacles, collect ancient coins, and watch your runner automatically transform clothes from ancient to modern India!</p>
+            </div>
+
+            <div class="toy-features-grid">
+                <div class="toy-feature-card">
+                    <div class="toy-feature-icon"><i class="fa-solid fa-road"></i></div>
+                    <h4>Authentic Historical Roads</h4>
+                    <p>Harappan kiln-baked bricks with drains, Ashokan Chunar sandstone, Gupta white marble, Chola granite, and Mughal red sandstone with Charbagh canals.</p>
+                </div>
+                <div class="toy-feature-card">
+                    <div class="toy-feature-icon"><i class="fa-solid fa-shirt"></i></div>
+                    <h4>Dynamic Wardrobe Morph</h4>
+                    <p>Runner transforms clothes in real time: Indus dhoti ➔ Mauryan sash ➔ Gupta crown ➔ Chola veshti ➔ Mughal sherwani ➔ Khadi kurta ➔ Modern sportswear.</p>
+                </div>
+                <div class="toy-feature-card">
+                    <div class="toy-feature-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                    <h4>Period Obstacles & Powerups</h4>
+                    <p>Jump fallen pillars & chariots, slide under cart axles & portcullis gates, collect spinning coins, Amrit shields, and Garuda supersonic wings.</p>
+                </div>
+                <div class="toy-feature-card">
+                    <div class="toy-feature-icon"><i class="fa-solid fa-gamepad"></i></div>
+                    <h4>Mobile, Tablet & Laptop Ready</h4>
+                    <p>Smooth touch swipes and on-screen thumb buttons for smartphones and tablets; keyboard controls (Arrow Keys / WASD / Space) for laptops.</p>
+                </div>
+            </div>
+
+            <!-- Era Roadmap Strip (300m Milestones) -->
+            <div class="toy-era-roadmap">
+                <div class="roadmap-track">
+                    <span class="roadmap-node active" title="Indus Valley (0m – 300m)">🏺 Indus (0m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Maurya Empire (300m – 600m)">🦁 Maurya (300m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Gupta Period (600m – 900m)">👑 Gupta (600m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Chola Power (900m – 1200m)">🚢 Chola (900m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Delhi Sultanate (1200m – 1500m)">🕌 Sultanate (1200m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Vijayanagar Empire (1500m – 1800m)">💎 Vijayanagar (1500m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Mughal Empire (1800m – 2100m)">🏰 Mughal (1800m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Maratha Power (2100m – 2400m)">🚩 Maratha (2100m)</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                    <span class="roadmap-node" title="Modern India (2400m+)">🇮🇳 Modern India (2400m+)</span>
+                </div>
+            </div>
+
+            <div class="toy-launch-bar">
+                <button class="primary-btn toy-launch-main-btn" id="toyShowcasePlayBtn">
+                    <i class="fa-solid fa-play"></i> Launch 3D Temple Run Toy
+                </button>
+                <div class="toy-quick-hints">
+                    <span><i class="fa-solid fa-keyboard"></i> <strong>Laptops:</strong> Arrow Keys / WASD / Space</span>
+                    <span><i class="fa-solid fa-mobile-screen"></i> <strong>Smartphones & Tablets:</strong> Touch Swipes & On-Screen Buttons</span>
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- ================= KNOWLEDGE ================= -->
+
+    <section class="section knowledge-section" id="knowledge">
+
+        <div class="section-heading reveal">
+
+            <span>KNOWLEDGE HUB</span>
+
+            <h2>
+                Discover
+                <span>Heritage Facts</span>
+            </h2>
+
+            <p>
+                Explore short and easy-to-understand facts about
+                India's historical achievements.
+            </p>
+
+        </div>
+
+
+        <div class="knowledge-grid">
+
+            <article class="knowledge-card reveal">
+
+                <div class="knowledge-icon">💧</div>
+
+                <h3>The Great Bath</h3>
+
+                <p>
+                    One of the best-known structures of Mohenjo-daro.
+                </p>
+
+                <button class="knowledge-btn" data-info="bath">
+                    Explore
+                </button>
+
+            </article>
+
+
+            <article class="knowledge-card reveal">
+
+                <div class="knowledge-icon">🦁</div>
+
+                <h3>Lion Capital</h3>
+
+                <p>
+                    The Lion Capital of Ashoka is an important symbol
+                    associated with India's national identity.
+                </p>
+
+                <button class="knowledge-btn" data-info="lion">
+                    Explore
+                </button>
+
+            </article>
+
+
+            <article class="knowledge-card reveal">
+
+                <div class="knowledge-icon">🔬</div>
+
+                <h3>Ancient Science</h3>
+
+                <p>
+                    Indian scholars made important contributions
+                    to mathematics, astronomy and medicine.
+                </p>
+
+                <button class="knowledge-btn" data-info="science">
+                    Explore
+                </button>
+
+            </article>
+
+
+            <article class="knowledge-card reveal">
+
+                <div class="knowledge-icon">🏰</div>
+
+                <h3>Indian Forts</h3>
+
+                <p>
+                    Forts were built for defence, administration
+                    and protection of important settlements.
+                </p>
+
+                <button class="knowledge-btn" data-info="forts">
+                    Explore
+                </button>
+
+            </article>
+
+        </div>
+
+
+        <div class="fact-box reveal">
+
+            <div>
+                <span class="fact-badge" id="factTopic">LIVE HISTORICAL FACT</span>
+                <p id="factText">
+                    Loading live heritage fact from Wikipedia...
+                </p>
+                <a href="#" id="factLink" class="fact-link" target="_blank" rel="noopener noreferrer" style="display: none;">
+                    Read article on Wikipedia <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+            <button id="newFact">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                New Fact
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FEEDBACK SECTION ================= -->
+
+    <section class="section feedback-section" id="feedback">
+
+        <div class="feedback-container">
+
+            <div class="section-title reveal">
+                <span class="section-tag"><i class="fa-solid fa-star-half-stroke"></i> COMMUNITY VOICE</span>
+                <h2>
+                    Explorer
+                    <span>Feedback & Suggestions</span>
+                </h2>
+                <p>
+                    Help us preserve, enrich, and enhance India's digital heritage experience! Share your feedback from your phone, tablet, or laptop.
+                </p>
+            </div>
+
+            <div class="feedback-wrapper reveal">
+
+                <!-- Left Card: Form -->
+                <div class="feedback-card">
+                    <div class="feedback-card-header">
+                        <div class="feedback-header-icon">
+                            <i class="fa-solid fa-feather-pointed"></i>
+                        </div>
+                        <div>
+                            <h3>Submit Your Chronicle Feedback</h3>
+                            <p>Earn <strong>+25 Explorer XP</strong> & <strong>+10 Coins</strong> upon submission!</p>
+                        </div>
+                    </div>
+
+                    <form id="heritageFeedbackForm" class="feedback-form" novalidate>
+                        <div class="feedback-row">
+                            <div class="feedback-field">
+                                <label for="feedbackName"><i class="fa-solid fa-user"></i> Explorer Name / Callsign *</label>
+                                <input type="text" id="feedbackName" placeholder="e.g., Aryavarta Explorer" required maxlength="50">
+                            </div>
+                            <div class="feedback-field">
+                                <label for="feedbackEmail"><i class="fa-solid fa-envelope"></i> Email (Optional)</label>
+                                <input type="email" id="feedbackEmail" placeholder="e.g., explorer@heritagequest.in" maxlength="80">
+                            </div>
+                        </div>
+
+                        <!-- Device Experience Selection -->
+                        <div class="feedback-field">
+                            <label><i class="fa-solid fa-laptop-mobile"></i> What device are you using right now?</label>
+                            <div class="device-chips" id="feedbackDeviceChips">
+                                <button type="button" class="device-chip active" data-device="Mobile Phone">
+                                    <i class="fa-solid fa-mobile-screen-button"></i> Mobile Phone
+                                </button>
+                                <button type="button" class="device-chip" data-device="Tablet">
+                                    <i class="fa-solid fa-tablet-screen-button"></i> Tablet / iPad
+                                </button>
+                                <button type="button" class="device-chip" data-device="Laptop">
+                                    <i class="fa-solid fa-laptop"></i> Laptop / Desktop
+                                </button>
+                            </div>
+                            <input type="hidden" id="feedbackDeviceType" value="Mobile Phone">
+                        </div>
+
+                        <!-- Rating Widget -->
+                        <div class="feedback-field">
+                            <label><i class="fa-solid fa-star"></i> How would you rate your HeritageQuest experience? *</label>
+                            <div class="star-rating-widget" id="feedbackStarWidget">
+                                <button type="button" class="star-btn active" data-star="1" aria-label="1 Star"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="2" aria-label="2 Stars"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="3" aria-label="3 Stars"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="4" aria-label="4 Stars"><i class="fa-solid fa-star"></i></button>
+                                <button type="button" class="star-btn active" data-star="5" aria-label="5 Stars"><i class="fa-solid fa-star"></i></button>
+                                <span class="rating-label" id="ratingLabel">5 - Outstanding!</span>
+                            </div>
+                            <input type="hidden" id="feedbackRating" value="5">
+                        </div>
+
+                        <!-- Category Selector -->
+                        <div class="feedback-field">
+                            <label for="feedbackCategory"><i class="fa-solid fa-tags"></i> Feedback Category</label>
+                            <select id="feedbackCategory" class="feedback-select">
+                                <option value="3D Games & Performance">🎮 3D Games & Performance (Time Runner, Chronicles 3D, Chola 3D)</option>
+                                <option value="Device Responsiveness & Touch Controls">📱 Device Responsiveness & Touch Controls</option>
+                                <option value="Historical Accuracy & Knowledge">📜 Historical Accuracy & Cultural Heritage</option>
+                                <option value="User Interface & Aesthetics">✨ User Interface, Animations & Sound</option>
+                                <option value="Bug Report / Glitch">🐞 Bug Report / Issue Found</option>
+                                <option value="General Suggestion / Appreciation" selected>💡 General Suggestion & Appreciation</option>
+                            </select>
+                        </div>
+
+                        <!-- Feedback Message -->
+                        <div class="feedback-field">
+                            <label for="feedbackMessage"><i class="fa-solid fa-comment-dots"></i> Detailed Suggestions / Comments *</label>
+                            <textarea id="feedbackMessage" rows="4" placeholder="Tell us what you loved, how 3D games ran on your device, or any feature you'd love to see next..." required maxlength="1000"></textarea>
+                            <div class="char-count"><span id="feedbackCharCount">0</span>/1000</div>
+                        </div>
+
+                        <!-- Action Button -->
+                        <div class="feedback-actions">
+                            <button type="submit" class="primary-btn feedback-submit-btn" id="feedbackSubmitBtn">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Feedback</span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Thank You Success Box (Hidden initially) -->
+                    <div class="feedback-success-card" id="feedbackSuccessCard" style="display: none;">
+                        <div class="success-icon"><i class="fa-solid fa-hands-praying"></i></div>
+                        <h4>Dhanyavaad, Explorer!</h4>
+                        <p>Your feedback has been inscribed into Bharat's Digital Archives. Thank you for helping build a better educational experience!</p>
+                        <div class="reward-pill">
+                            <i class="fa-solid fa-award"></i> +25 XP & +10 Heritage Coins Awarded!
+                        </div>
+                        <button type="button" class="secondary-btn" id="feedbackSubmitAnotherBtn">
+                            <i class="fa-solid fa-rotate-left"></i> Submit Another Response
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Right Card: Community Voices & Device Readiness -->
+                <div class="feedback-info-panel">
+                    <div class="feedback-perk-card">
+                        <div class="perk-icon"><i class="fa-solid fa-universal-access"></i></div>
+                        <h4>100% Multi-Device Certified</h4>
+                        <p>HeritageQuest adapts dynamically across all smartphone screens, tablets, iPads, Chromebooks, and high-res desktop monitors.</p>
+                        <div class="device-status-indicators">
+                            <span class="device-badge"><i class="fa-solid fa-mobile-screen"></i> Phone: 100%</span>
+                            <span class="device-badge"><i class="fa-solid fa-tablet-screen-button"></i> Tablet: 100%</span>
+                            <span class="device-badge"><i class="fa-solid fa-laptop"></i> Laptop: 100%</span>
+                        </div>
+                    </div>
+
+                    <div class="community-feedback-box">
+                        <h4><i class="fa-solid fa-comments"></i> Recent Explorer Voices</h4>
+                        <div class="feedback-carousel-list" id="feedbackCarouselList">
+                            <div class="community-quote-card">
+                                <div class="quote-header">
+                                    <strong>Vikramaditya</strong>
+                                    <span class="quote-stars">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <small class="quote-device"><i class="fa-solid fa-mobile-screen"></i> Smartphone Explorer</small>
+                                <p>"Time Runner 3D runs like butter on my phone! The historical eras and music transitions are breathtaking."</p>
+                            </div>
+                            <div class="community-quote-card">
+                                <div class="quote-header">
+                                    <strong>Ananya Sharma</strong>
+                                    <span class="quote-stars">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <small class="quote-device"><i class="fa-solid fa-tablet-screen-button"></i> iPad / Tablet Explorer</small>
+                                <p>"Chronicles 3D touch controls work seamlessly. Explored Lothal and Indus with zero lag!"</p>
+                            </div>
+                            <div class="community-quote-card">
+                                <div class="quote-header">
+                                    <strong>Dr. K. Iyer</strong>
+                                    <span class="quote-stars">⭐⭐⭐⭐⭐</span>
+                                </div>
+                                <small class="quote-device"><i class="fa-solid fa-laptop"></i> Laptop Explorer</small>
+                                <p>"The 3D reconstructions of the Brihadisvara Temple and Harappan drainage are academically rich."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <div class="footer-content">
+
+            <div class="footer-logo">
+                Heritage<span>Quest</span>
+            </div>
+
+            <p>
+                Learn. Explore. Play. Preserve.
+            </p>
+
+            <div class="footer-line"></div>
+
+            <small>
+                © <span id="year"></span> HeritageQuest.
+                Educational Heritage Platform.
+            </small>
+
+        </div>
+
+    </footer>
+
+
+    <!-- ================= INFO MODAL ================= -->
+
+    <div class="modal" id="infoModal">
+
+        <div class="modal-content">
+
+            <button class="close-modal" data-close="infoModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="modal-icon" id="infoIcon">🏺</div>
+
+            <div class="info-meta-row" id="infoMetaRow">
+                <span class="info-badge" id="infoSourceBadge">
+                    <i class="fa-brands fa-wikipedia-w"></i> Live Wikipedia Data
+                </span>
+                <span class="info-badge weather-badge" id="infoWeatherBadge" style="display: none;">
+                    <i class="fa-solid fa-cloud-sun"></i> Loading weather...
+                </span>
+            </div>
+
+            <h2 id="infoTitle">Title</h2>
+
+            <div class="info-image-wrap" id="infoImageWrap" style="display: none;">
+                <img id="infoImage" src="" alt="Historical artifact or monument">
+            </div>
+
+            <p id="infoDescription"></p>
+
+            <div class="modal-facts" id="infoFacts"></div>
+
+            <div class="modal-footer-action" id="infoFooterAction">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="wiki-link-btn" id="infoWikiLink">
+                    Explore on Wikipedia
+                    <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                </a>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= QUIZ MODAL ================= -->
+
+    <div class="modal" id="gameModal">
+
+        <div class="modal-content game-modal-content">
+
+            <button class="close-modal" data-close="gameModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="modal-category" id="gameCategory">
+                QUIZ
+            </span>
+
+            <h2 id="gameTitle">Game</h2>
+
+            <p id="gameIntro"></p>
+
+            <div class="modal-difficulty-bar">
+                <span class="diff-label"><i class="fa-solid fa-sliders"></i> Difficulty:</span>
+                <button class="diff-btn" id="quizDiff_easy">Easy</button>
+                <button class="diff-btn active" id="quizDiff_medium">Medium</button>
+                <button class="diff-btn" id="quizDiff_hard">Hard (1.5x Multiplier)</button>
+            </div>
+
+            <div class="quiz-question-header">
+                <span id="gameQuestionNum" class="quiz-qnum-tag">Question 1</span>
+            </div>
+
+            <div class="quiz-question" id="gameQuestion">
+                Question
+            </div>
+
+            <div class="quiz-options" id="gameOptions"></div>
+
+            <div class="in-game-powerups">
+                <span class="powerups-label"><i class="fa-solid fa-wand-magic-sparkles"></i> Power-Ups:</span>
+                <button class="powerup-btn" id="quizHintPowerup" title="50:50 Hint: Eliminates 2 wrong options (10 coins)"><i class="fa-solid fa-lightbulb"></i> 50:50 (10🪙)</button>
+                <button class="powerup-btn" id="quizShieldPowerup" title="Extra Life: Protects against 1 wrong guess (15 coins)"><i class="fa-solid fa-shield-halved"></i> Shield (15🪙)</button>
+                <button class="powerup-btn" id="quizTimePowerup" title="+30s Time Boost (15 coins)"><i class="fa-solid fa-hourglass-half"></i> +30s (15🪙)</button>
+                <button class="powerup-btn" id="quizSkipPowerup" title="Skip Question: Auto-solves with full points (20 coins)"><i class="fa-solid fa-forward-step"></i> Skip (20🪙)</button>
+            </div>
+
+            <div class="quiz-footer">
+
+                <div class="quiz-hud">
+                    <div class="hud-stat-pill">Score: <strong id="gameScore">0</strong></div>
+                    <div class="hud-stat-pill">Best: <strong id="gameBestScore">0</strong></div>
+                    <div class="hud-stat-pill timer-pill"><i class="fa-solid fa-stopwatch"></i> <span id="gameTimer">30</span>s</div>
+                </div>
+
+                <button id="nextGameBtn" disabled>
+                    Next
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= MEMORY MODAL ================= -->
+
+    <div class="modal" id="memoryModal">
+
+        <div class="modal-content memory-content">
+
+            <button class="close-modal" data-close="memoryModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="modal-category">MEMORY GAME</span>
+
+            <h2>Heritage Memory</h2>
+
+            <p>
+                Find matching pairs of Indian heritage symbols and improve historical retention.
+            </p>
+
+            <div class="modal-difficulty-bar">
+                <span class="diff-label"><i class="fa-solid fa-sliders"></i> Difficulty:</span>
+                <button class="diff-btn" id="memoryDiff_easy">Easy (4 Pairs)</button>
+                <button class="diff-btn active" id="memoryDiff_medium">Medium (6 Pairs)</button>
+                <button class="diff-btn" id="memoryDiff_hard">Hard (8 Pairs)</button>
+            </div>
+
+            <div class="memory-info">
+                <div class="hud-stat-pill">Moves: <strong id="memoryMoves">0</strong></div>
+                <div class="hud-stat-pill">Best: <strong id="memoryBestScore">--</strong></div>
+                <div class="hud-stat-pill" id="memoryTargetPairs">Pairs: 0 / 6</div>
+                <button class="powerup-btn-mini" id="memoryPeekPowerup" title="Peek Hint: Briefly reveals all cards (10 coins)">
+                    <i class="fa-solid fa-eye"></i> Peek (10🪙)
+                </button>
+            </div>
+
+            <div class="memory-grid" id="memoryGrid"></div>
+
+            <button class="primary-btn small-btn" id="restartMemory">
+                <i class="fa-solid fa-rotate"></i>
+                Restart
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ROYAL DRESS ================= -->
+
+    <div class="modal" id="royalModal">
+
+        <div class="modal-content royal-content">
+
+            <button class="close-modal" data-close="royalModal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <span class="modal-category">DRESS GAME</span>
+
+            <h2>Dress the Royal Character</h2>
+
+            <p>
+                Select traditional royal clothing pieces and craft authentic historical ensembles.
+            </p>
+
+            <div class="modal-difficulty-bar">
+                <span class="diff-label"><i class="fa-solid fa-sliders"></i> Mode:</span>
+                <button class="diff-btn" id="royalDiff_easy">Easy (Free Stylist)</button>
+                <button class="diff-btn active" id="royalDiff_medium">Medium (Era Match)</button>
+                <button class="diff-btn" id="royalDiff_hard">Hard (Imperial Regalia)</button>
+            </div>
+
+            <div class="royal-challenge-banner" id="royalPromptTarget">
+                Choose traditional royal clothing pieces.
+            </div>
+
+            <div class="royal-hud-bar">
+                <span>Best Score: <strong id="royalBestScore">--</strong></span>
+            </div>
+
+            <div class="royal-character">
+                <div class="royal-head">👤</div>
+                <div class="royal-body">🧥</div>
+            </div>
+
+            <div class="royal-select">
+
+                <button data-choice="pagdi">👳 Pagdi</button>
+                <button data-choice="crown">👑 Crown</button>
+                <button data-choice="turban">🧕 Turban</button>
+                <button data-choice="angarkha">🥻 Angarkha</button>
+                <button data-choice="jama">👘 Jama</button>
+                <button data-choice="royalrobe">🧥 Royal Robe</button>
+
+            </div>
+
+            <div class="royal-result" id="royalResult">
+                Choose at least two items.
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!--                   3D GAME MODAL                   -->
+    <!-- ================================================= -->
+
+    <div class="modal three-d-modal" id="civilization3DModal">
+
+        <div class="three-d-game-window">
+
+            <button class="three-d-close" id="close3DGame">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+
+            <!-- LEFT INSTRUCTIONS -->
+
+            <aside class="three-d-sidebar">
+
+                <span class="modal-category" id="threeDCategory">
+                    3D LEARNING GAME
+                </span>
+
+                <h2 id="threeDTitle">
+                    Build the Harappan City
+                </h2>
+
+                <div class="modal-difficulty-bar three-d-diff-bar">
+                    <span class="diff-label"><i class="fa-solid fa-sliders"></i> Difficulty:</span>
+                    <button class="diff-btn" id="threeDDiff_easy">Easy</button>
+                    <button class="diff-btn active" id="threeDDiff_medium">Medium</button>
+                    <button class="diff-btn" id="threeDDiff_hard">Hard (1.5x XP)</button>
+                </div>
+
+                <div class="game-instruction">
+
+                    <div class="instruction-title">
+                        <i class="fa-solid fa-bullseye"></i>
+                        GOAL
+                    </div>
+
+                    <p id="threeDGoal">
+                        Build an organized Harappan settlement.
+                    </p>
+
+                </div>
+
+
+                <div class="game-instruction">
+
+                    <div class="instruction-title">
+                        <i class="fa-solid fa-gamepad"></i>
+                        HOW TO PLAY
+                    </div>
+
+                    <ol id="threeDHowTo">
+                        <li>Select an object.</li>
+                        <li>Click an empty location.</li>
+                        <li>Place the object correctly.</li>
+                    </ol>
+
+                </div>
+
+
+                <div class="game-instruction">
+
+                    <div class="instruction-title">
+                        <i class="fa-solid fa-computer-mouse"></i>
+                        CONTROLS
+                    </div>
+
+                    <p id="threeDControls">
+                        Click objects to interact. Drag to look around.
+                    </p>
+
+                </div>
+
+
+                <div class="learning-box">
+
+                    <strong>
+                        <i class="fa-solid fa-graduation-cap"></i>
+                        WHAT YOU LEARN
+                    </strong>
+
+                    <p id="threeDLearn">
+                        Harappan town planning and drainage systems.
+                    </p>
+
+                </div>
+
+
+                <div class="three-d-stats">
+
+                    <div>
+                        <small>SCORE</small>
+                        <strong id="threeDScore">0</strong>
+                    </div>
+
+                    <div>
+                        <small>BEST SCORE</small>
+                        <strong id="threeDBestScore">0</strong>
+                    </div>
+
+                    <div style="grid-column: 1 / -1; margin-top: 4px;">
+                        <small>TIME REMAINING</small>
+                        <strong>
+                            <span id="threeDTime">120</span>s
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <div class="progress-container">
+                    <div class="progress-bar" id="threeDProgressBar"></div>
+                </div>
+
+
+                <div class="in-game-powerups three-d-powerups">
+                    <button class="powerup-btn" id="threeDHintPowerup" title="50:50 Clue: Eliminates 2 wrong options (10 coins)">
+                        <i class="fa-solid fa-lightbulb"></i> 50:50 (10🪙)
+                    </button>
+                    <button class="powerup-btn" id="threeDTimePowerup" title="+30s Time Boost (15 coins)">
+                        <i class="fa-solid fa-hourglass-half"></i> +30s (15🪙)
+                    </button>
+                    <button class="powerup-btn" id="threeDSkipPowerup" title="Auto-Solve / Skip Task (20 coins)">
+                        <i class="fa-solid fa-forward-step"></i> Skip (20🪙)
+                    </button>
+                </div>
+
+
+                <button class="hint-btn" id="threeDHint">
+                    <i class="fa-solid fa-lightbulb"></i>
+                    Clue
+                </button>
+
+                <button class="next-3d-btn" id="threeDNext">
+                    Next Task
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+
+                <button class="restart-3d-btn" id="threeDRestart">
+                    <i class="fa-solid fa-rotate"></i>
+                    Restart Game
+                </button>
+
+            </aside>
+
+
+            <!-- RIGHT 3D WORLD -->
+
+            <main class="three-d-main">
+
+                <div class="three-d-topbar">
+
+                    <div>
+                        <i class="fa-solid fa-cube"></i>
+                        Interactive 3D World
+                    </div>
+
+                    <span id="threeDTaskLabel">
+                        Task 1
+                    </span>
+
+                </div>
+
+
+                <div id="threeDCanvasWrap">
+
+                    <canvas id="threeDCanvas"></canvas>
+
+                    <div class="three-d-overlay">
+
+                        <div class="three-d-question">
+                            <span id="threeDQuestion">
+                                Select the correct object.
+                            </span>
+                        </div>
+
+                        <div class="three-d-options" id="threeDOptions"></div>
+
+                        <div class="hierarchy-box"
+                            id="threeDHierarchy">
+                            Select an object in the 3D world to learn
+                            more.
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </main>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================================================= -->
+    <!--     CHRONICLES OF BHARAT: 3D OPEN-WORLD GAME      -->
+    <!-- ================================================= -->
+
+    <div class="modal chronicles-game-modal" id="chroniclesGameModal">
+        <div class="chronicles-game-viewport">
+
+            <!-- Top Navigation & Status Bar -->
+            <header class="chronicles-topbar">
+                <div class="chronicles-brand">
+                    <i class="fa-solid fa-compass"></i>
+                    <div>
+                        <h2>Chronicles of Bharat</h2>
+                        <small>Journey Through Time • 3D Open World</small>
+                    </div>
+                </div>
+
+                <div class="chronicles-era-indicator">
+                    <span class="era-tag-pulse" id="indusEraTag"><i class="fa-solid fa-clock-rotate-left"></i> ERA 1</span>
+                    <strong id="indusEraTitle">Indus Valley Civilization & Prehistoric Roots</strong>
+                    <small id="indusEraSub">c. 2600 – 1900 BCE • Mohenjo-daro & Lothal</small>
+                </div>
+
+                <div class="chronicles-actions">
+                    <button class="chronicles-btn-lang" id="indusLangToggleBtn" title="Toggle Language / भाषा बदलें">
+                        <i class="fa-solid fa-language"></i> <span id="indusLangToggleLabel">English / हिन्दी</span>
+                    </button>
+                    <button class="chronicles-btn-guider" id="indusCallGuiderBtn" title="Historical Guide / मार्गदर्शक">
+                        <i class="fa-solid fa-person-chalkboard"></i> <span id="indusCallGuiderLabel">Guide / मार्गदर्शक</span>
+                    </button>
+                    <button class="chronicles-btn-eras" id="indusErasMenuBtn" title="Eras Menu / युग चयन">
+                        <i class="fa-solid fa-compass"></i> <span id="indusErasMenuLabel">Eras Menu</span>
+                    </button>
+                    <button class="chronicles-btn-exit" id="chroniclesExitBtn" title="Exit Game">
+                        <i class="fa-solid fa-door-open"></i> <span id="indusExitLabel">Exit (Esc)</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- 3D Canvas -->
+            <canvas id="chroniclesCanvas"></canvas>
+
+            <!-- Heads-Up Display (HUD) -->
+            <div class="chronicles-hud">
+
+                <!-- Minimap Radar (Top-Right) -->
+                <div class="chronicles-minimap-box">
+                    <div class="minimap-header">
+                        <span><i class="fa-solid fa-map-location-dot"></i> RADAR</span>
+                        <small>Indus Boulevard</small>
+                    </div>
+                    <canvas id="chroniclesMinimap" width="130" height="130"></canvas>
+                    <div class="minimap-legend">
+                        <span><span class="legend-dot player"></span> You</span>
+                        <span><span class="legend-dot npc"></span> NPC</span>
+                        <span><span class="legend-dot item"></span> Relic</span>
+                    </div>
+                </div>
+
+                <!-- Quest Tracker (Top-Left) -->
+                <div class="chronicles-quest-card">
+                    <div class="quest-title">
+                        <i class="fa-solid fa-scroll"></i>
+                        <span>Era 1 Quest: Secrets of Meluhha</span>
+                    </div>
+                    <ul class="quest-list">
+                        <li id="chroniclesQuest1"><i class="fa-solid fa-circle"></i> Speak with Indus Artisans & Merchants (0/2)</li>
+                        <li id="chroniclesQuest2"><i class="fa-solid fa-circle"></i> Inspect Ancient Harappan Relics (0/2)</li>
+                        <li id="chroniclesQuest3"><i class="fa-solid fa-lock"></i> Unlock the Vedic & Maurya Portal Gate</li>
+                    </ul>
+                </div>
+
+                <!-- Controls Guide Helper (Bottom-Left) -->
+                <div class="chronicles-controls-guide">
+                    <div class="control-key-group">
+                        <span class="key-badge">W</span><span class="key-badge">A</span><span class="key-badge">S</span><span class="key-badge">D</span>
+                        <span>Move</span>
+                    </div>
+                    <div class="control-key-group">
+                        <span class="key-badge">Space</span>
+                        <span>Jump</span>
+                    </div>
+                    <div class="control-key-group">
+                        <span class="key-badge">Mouse</span>
+                        <span>360° Orbit Look</span>
+                    </div>
+                    <div class="control-key-group">
+                        <span class="key-badge">E</span>
+                        <span>Interact</span>
+                    </div>
+                    <div class="control-key-group">
+                        <span class="key-badge">Esc</span>
+                        <span>Exit</span>
+                    </div>
+                </div>
+
+                <!-- Proximity Action Prompt (Center-Bottom) -->
+                <div class="chronicles-action-prompt" id="chroniclesActionPrompt">
+                    <span class="prompt-key">E</span> Inspect Object
+                </div>
+
+                <!-- Mobile & Tablet On-Screen Touch Controls -->
+                <div class="chronicles-touch-controls" id="chroniclesTouchControls">
+                    <div class="touch-dpad">
+                        <button type="button" class="touch-dpad-btn up" id="chroniclesBtnUp" aria-label="Move Forward"><i class="fa-solid fa-chevron-up"></i></button>
+                        <div class="touch-dpad-middle">
+                            <button type="button" class="touch-dpad-btn left" id="chroniclesBtnLeft" aria-label="Move Left"><i class="fa-solid fa-chevron-left"></i></button>
+                            <div class="touch-dpad-center"><i class="fa-solid fa-compass"></i></div>
+                            <button type="button" class="touch-dpad-btn right" id="chroniclesBtnRight" aria-label="Move Right"><i class="fa-solid fa-chevron-right"></i></button>
+                        </div>
+                        <button type="button" class="touch-dpad-btn down" id="chroniclesBtnDown" aria-label="Move Backward"><i class="fa-solid fa-chevron-down"></i></button>
+                    </div>
+                    <div class="touch-action-group">
+                        <button type="button" class="touch-action-btn jump" id="chroniclesBtnJump" aria-label="Jump">
+                            <i class="fa-solid fa-arrow-up"></i>
+                            <span>JUMP</span>
+                        </button>
+                        <button type="button" class="touch-action-btn interact" id="chroniclesBtnInteract" aria-label="Interact">
+                            <i class="fa-solid fa-hand"></i>
+                            <span>INTERACT</span>
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <!-- Dedicated Historical Guider HUD Card ("Acharya Margdarshak / आचार्य मार्गदर्शक") -->
+                <div class="chronicles-guider-card" id="indusGuiderCard">
+                    <button class="guider-card-close" id="indusCloseGuiderCard" title="Close Guide / विवरण बंद करें">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+
+                    <div class="guider-persona-header">
+                        <div class="guider-avatar-badge">
+                            <i class="fa-solid fa-person-chalkboard"></i>
+                            <span class="avatar-pulse"></span>
+                        </div>
+                        <div>
+                            <h4 class="guider-persona-name" id="indusGuiderPersonaName">Acharya Margdarshak</h4>
+                            <span class="guider-persona-title" id="indusGuiderPersonaTitle">Chronicles 3D Guide • इतिहास मार्गदर्शक</span>
+                        </div>
+                    </div>
+
+                    <div class="guider-content-body">
+                        <span class="guider-era-pill" id="indusGuiderDistrictBadge">Mohenjo-daro Great Bath</span>
+                        <h3 class="guider-monument-title" id="indusGuiderMonumentTitle">The Great Bath of Mohenjo-daro</h3>
+                        <p class="guider-summary-text" id="indusGuiderSummary"></p>
+                        <p class="guider-history-text" id="indusGuiderHistory"></p>
+                        <div class="guider-fact-box" id="indusGuiderFact"></div>
+                    </div>
+
+                    <div class="guider-card-actions">
+                        <button class="guider-voice-btn" id="indusGuiderVoiceBtn">
+                            <i class="fa-solid fa-volume-high"></i>
+                            <span id="indusGuiderVoiceLabel">Listen Narration</span>
+                        </button>
+                        <button class="guider-replay-btn" id="indusGuiderReplayBtn" title="Replay from beginning">
+                            <i class="fa-solid fa-rotate-left"></i>
+                        </button>
+                        <button class="guider-stop-btn" id="indusGuiderStopBtn" title="Stop Narration">
+                            <i class="fa-solid fa-stop"></i>
+                        </button>
+                        <button class="guider-switch-lang-btn" id="indusGuiderSwitchLangBtn" title="Toggle Language / भाषा बदलें">
+                            <i class="fa-solid fa-language"></i> <span id="indusGuiderSwitchLangLabel">हिन्दी</span>
+                        </button>
+                        <button class="card-btn inspect3d-btn" id="indusGuiderInspect3DBtn" style="display: none;">
+                            <i class="fa-solid fa-cube"></i> <span id="indusInspect3DLabel">3D Toy Inspect (360°)</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ================= 3D TOY TURNTABLE MODAL ================= -->
+
+    <div class="modal chronicles-toy-modal" id="chroniclesToyModal">
+        <div class="chronicles-toy-window">
+            <button class="close-modal-btn" id="chroniclesCloseToy">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="toy-header">
+                <span class="toy-tag"><i class="fa-solid fa-cube"></i> 360° ARTIFACT INSPECT</span>
+                <h2 id="chroniclesToyTitle">Artifact</h2>
+                <p id="chroniclesToyDesc">Drag mouse to rotate 360° in 3D studio space.</p>
+            </div>
+            <div class="toy-canvas-container">
+                <canvas id="chroniclesToyCanvas"></canvas>
+            </div>
+            <div class="toy-footer-tip">
+                <i class="fa-solid fa-hand-pointer"></i> Drag to rotate • Scroll to zoom
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================= -->
+    <!--          CHOLA POWER 3D GAME MODAL                  -->
+    <!-- ================================================= -->
+    <div class="modal chola-game-modal" id="cholaGameModal">
+        <div class="chola-viewport">
+            <header class="chola-topbar">
+                <div class="chola-brand">
+                    <i class="fa-solid fa-gopuram"></i>
+                    <div>
+                        <h2>Chola Power: Imperial Grandeur</h2>
+                        <small>c. 1010 CE • Rajaraja Chola I & Thanjavur</small>
+                    </div>
+                </div>
+
+                <div class="chola-district-indicator" id="cholaHUDDistrict">
+                    <i class="fa-solid fa-location-dot"></i> Great Temple Complex
+                </div>
+
+                <div class="chola-top-actions">
+                    <button class="chola-hud-btn chola-lang-btn" id="cholaLangToggleBtn" title="Switch Language / भाषा बदलें">
+                        <i class="fa-solid fa-language"></i> <span id="cholaLangLabel">हिन्दी</span>
+                    </button>
+                    <button class="chola-hud-btn" id="cholaCallGuiderBtn" title="Ask Historical Guide / इतिहास मार्गदर्शक">
+                        <i class="fa-solid fa-person-chalkboard"></i> <span id="cholaGuiderBtnLabel">Guide</span>
+                    </button>
+                    <button class="chola-hud-btn" id="cholaBackToHubBtn" onclick="if(window.cholaGame) window.cholaGame.exit(); if(window.chroniclesHub) window.chroniclesHub.openMainMenu();">
+                        <i class="fa-solid fa-compass"></i> <span id="cholaErasMenuLabel">Eras Menu</span>
+                    </button>
+                    <button class="chola-hud-btn exit-btn" id="cholaExitBtn">
+                        <i class="fa-solid fa-door-open"></i> <span id="cholaExitLabel">Exit (Esc)</span>
+                    </button>
+                </div>
+            </header>
+
+            <canvas id="cholaCanvas"></canvas>
+
+            <!-- Minimap -->
+            <div class="chola-radar-box">
+                <div class="radar-title">
+                    <span><i class="fa-solid fa-map-pin"></i> RADAR</span>
+                    <small>Thanjavur</small>
+                </div>
+                <canvas id="cholaMinimapCanvas" width="130" height="120"></canvas>
+                <div class="radar-legend">
+                    <span><span class="dot-player"></span> You</span>
+                    <span><span class="dot-npc"></span> Citizen</span>
+                    <span><span class="dot-landmark"></span> Landmark</span>
+                </div>
+            </div>
+
+            <!-- Quest Tracker -->
+            <div class="chola-quest-hud">
+                <div class="quest-hud-title" id="cholaHUDQuestTitle">
+                    <i class="fa-solid fa-scroll"></i> Imperial Mission
+                </div>
+                <p class="quest-hud-desc" id="cholaHUDQuestObj">Explore the Great Temple and marvel at the 216-ft Vimana capstone.</p>
+            </div>
+
+            <!-- Controls Guide -->
+            <div class="chola-controls-guide">
+                <div><span class="chola-key-badge">W</span><span class="chola-key-badge">A</span><span class="chola-key-badge">S</span><span class="chola-key-badge">D</span> Move</div>
+                <div><span class="chola-key-badge">Space</span> Jump</div>
+                <div><span class="chola-key-badge">Mouse</span> Orbit</div>
+                <div><span class="chola-key-badge">E</span> Interact / Guide</div>
+            </div>
+
+            <!-- Action Prompt -->
+            <div class="chola-action-prompt" id="cholaActionPrompt">
+                <span class="prompt-key">E</span> Speak with Citizen / Inspect Monument
+            </div>
+
+            <!-- Educational Dialogue Modal -->
+            <div class="modal chola-dialogue-card" id="cholaDialogueModal">
+                <div class="dialogue-box">
+                    <button class="chola-modal-close" onclick="document.getElementById('cholaDialogueModal').classList.remove('active')"><i class="fa-solid fa-xmark"></i></button>
+                    <span class="dialogue-badge" id="cholaDialogueBadge">Historical Citizen</span>
+                    <h3 id="cholaDialogueTitle">Master Architect</h3>
+                    <p id="cholaDialogueText">Welcome to Thanjavur. Over 130,000 tonnes of granite have been assembled without mortar.</p>
+                    <div class="dialogue-actions">
+                        <button class="chola-hud-btn" id="cholaDialogueNarrateBtn"><i class="fa-solid fa-volume-high"></i> Listen</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BILINGUAL HISTORICAL GUIDER ("MARGDARSHAK") HUD CARD -->
+            <div class="chronicles-guider-card" id="cholaGuiderCard">
+                <button class="guider-card-close" id="cholaCloseGuiderCard" title="Close Guide Dialog">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="guider-persona-header">
+                    <div class="guider-avatar-badge">
+                        <i class="fa-solid fa-person-chalkboard"></i>
+                        <span class="avatar-pulse"></span>
+                    </div>
+                    <div>
+                        <h4 class="guider-persona-name" id="cholaGuiderPersonaName">Acharya Margdarshak</h4>
+                        <span class="guider-persona-title" id="cholaGuiderPersonaTitle">3D Historical Guide • ऐतिहासिक मार्गदर्शक</span>
+                    </div>
+                </div>
+
+                <div class="guider-content-body">
+                    <span class="guider-era-pill" id="cholaGuiderDistrictBadge">Great Temple Complex</span>
+                    <h3 class="guider-monument-title" id="cholaGuiderMonumentTitle">Peruvudaiyar Kovil (Brihadeeswarar Vimana)</h3>
+                    <p class="guider-summary-text" id="cholaGuiderSummary">The apex of Dravidian architecture: a 216-ft pyramidal granite vimana consecrated in 1010 CE by Rajaraja Chola I.</p>
+                    <p class="guider-history-text" id="cholaGuiderHistory"></p>
+                    <div class="guider-fact-box" id="cholaGuiderFact"></div>
+                </div>
+
+                <div class="guider-card-actions">
+                    <button class="guider-voice-btn" id="cholaGuiderVoiceBtn">
+                        <i class="fa-solid fa-volume-high"></i>
+                        <span id="cholaGuiderVoiceLabel">Listen Narration</span>
+                    </button>
+                    <button class="guider-replay-btn" id="cholaGuiderReplayBtn" title="Replay from beginning">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                    <button class="guider-lang-btn" id="cholaGuiderSwitchLangBtn">
+                        <i class="fa-solid fa-language"></i>
+                        <span id="cholaGuiderSwitchLangLabel">भाषा बदलें (Hindi)</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile & Tablet Touch Controls -->
+            <div class="chola-touch-controls" id="cholaTouchControls">
+                <div class="touch-dpad">
+                    <button type="button" class="touch-dpad-btn up" id="cholaBtnUp" aria-label="Forward"><i class="fa-solid fa-chevron-up"></i></button>
+                    <div class="touch-dpad-middle">
+                        <button type="button" class="touch-dpad-btn left" id="cholaBtnLeft" aria-label="Left"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="touch-dpad-center"><i class="fa-solid fa-gopuram"></i></div>
+                        <button type="button" class="touch-dpad-btn right" id="cholaBtnRight" aria-label="Right"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <button type="button" class="touch-dpad-btn down" id="cholaBtnDown" aria-label="Backward"><i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+                <div class="touch-action-group">
+                    <button type="button" class="touch-action-btn jump" id="cholaMobileJumpBtn" aria-label="Jump">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>JUMP</span>
+                    </button>
+                    <button type="button" class="touch-action-btn interact" id="cholaMobileInteractBtn" aria-label="Interact">
+                        <i class="fa-solid fa-hand"></i>
+                        <span>INTERACT</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================= -->
+    <!--   CHRONICLES MULTI-ERA 3D EXPLORER & GUIDER MODAL -->
+    <!-- ================================================= -->
+    <div class="modal chronicles-era-viewer-modal" id="chroniclesEraViewerModal">
+        <div class="era-viewer-viewport">
+
+            <!-- 3D Canvas -->
+            <canvas id="chroniclesEraCanvas"></canvas>
+
+            <!-- Top Navigation Bar -->
+            <header class="era-viewer-topbar">
+                <div class="era-viewer-brand">
+                    <i class="fa-solid fa-compass"></i>
+                    <div>
+                        <h2 id="chroniclesEraViewerTitle">Chronicles 3D Explorer</h2>
+                        <span class="era-viewer-tag" id="chroniclesEraViewerTag">3D OPEN CHRONICLE</span>
+                    </div>
+                </div>
+
+                <!-- Center: Quick Era Switcher Dropdown -->
+                <div class="era-quick-switch-wrap">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                    <select class="era-quick-select" id="chroniclesEraQuickSelect" title="Switch Historical Era">
+                        <optgroup label="Ancient History">
+                            <option value="maurya">Maurya Empire (c. 322 – 185 BCE)</option>
+                            <option value="gupta">Gupta Period & Golden Age (c. 320 – 550 CE)</option>
+                        </optgroup>
+                        <optgroup label="Medieval History">
+                            <option value="delhi_sultanate">Delhi Sultanate (c. 1206 – 1526 CE)</option>
+                            <option value="mughal">Mughal Empire (c. 1526 – 1857 CE)</option>
+                            <option value="vijayanagara">Vijayanagara Empire (c. 1336 – 1646 CE)</option>
+                            <option value="maratha">Maratha Power (c. 1674 – 1818 CE)</option>
+                        </optgroup>
+                        <optgroup label="Modern History">
+                            <option value="foreign_companies">The Arrival of Foreign Companies (c. 1600 – 1757 CE)</option>
+                            <option value="revolt_1857">1857 First War of Independence</option>
+                            <option value="gandhi">Gandhi's Era & Freedom Struggle (1915 – 1947 CE)</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Right Actions: Language Switch & Exit -->
+                <div class="era-viewer-actions">
+                    <button class="era-viewer-lang-btn" id="chroniclesEraLangToggle" title="Toggle Language / भाषा बदलें">
+                        <i class="fa-solid fa-language"></i> हिन्दी
+                    </button>
+                    <button class="era-viewer-hub-btn" onclick="if(window.chroniclesEra3D) window.chroniclesEra3D.exit(); if(window.chroniclesHub) window.chroniclesHub.openMainMenu();">
+                        <i class="fa-solid fa-cubes"></i> Eras Hub
+                    </button>
+                    <button class="era-viewer-exit-btn" id="chroniclesEraExitBtn" title="Exit to Website (Esc)">
+                        <i class="fa-solid fa-door-open"></i> Exit (Esc)
+                    </button>
+                </div>
+            </header>
+
+            <!-- Minimap Radar (Top-Right) -->
+            <div class="era-viewer-minimap-box">
+                <div class="minimap-header">
+                    <span><i class="fa-solid fa-map-location-dot"></i> RADAR</span>
+                    <small>Exploration</small>
+                </div>
+                <canvas id="chroniclesEraMinimap" width="130" height="130"></canvas>
+                <div class="minimap-legend">
+                    <span><span class="legend-dot player"></span> You</span>
+                    <span><span class="legend-dot item"></span> Landmark</span>
+                </div>
+            </div>
+
+            <!-- Controls Guide (Bottom-Left) -->
+            <div class="era-viewer-controls-guide">
+                <div class="control-key-group">
+                    <span class="key-badge">W</span><span class="key-badge">A</span><span class="key-badge">S</span><span class="key-badge">D</span>
+                    <span>Move</span>
+                </div>
+                <div class="control-key-group">
+                    <span class="key-badge">Space</span>
+                    <span>Jump</span>
+                </div>
+                <div class="control-key-group">
+                    <span class="key-badge">Mouse</span>
+                    <span>360° Orbit</span>
+                </div>
+                <div class="control-key-group">
+                    <span class="key-badge">E</span>
+                    <span>Ask Guide</span>
+                </div>
+                <div class="control-key-group">
+                    <span class="key-badge">Esc</span>
+                    <span>Exit</span>
+                </div>
+            </div>
+
+            <!-- Proximity Action Prompt (Center-Bottom) -->
+            <div class="era-action-prompt" id="chroniclesEraActionPrompt">
+                <span class="prompt-key">E</span>
+                <span class="prompt-text">Press [E] or approach to hear the guide explain this landmark.</span>
+            </div>
+
+            <!-- BILINGUAL HISTORICAL GUIDER ("MARGDARSHAK") HUD CARD -->
+            <div class="chronicles-guider-card" id="chroniclesEraGuiderCard">
+                <button class="guider-card-close" id="chroniclesEraCloseGuiderCard" title="Close Guide Dialog">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+
+                <div class="guider-persona-header">
+                    <div class="guider-avatar-badge">
+                        <i class="fa-solid fa-person-chalkboard"></i>
+                        <span class="avatar-pulse"></span>
+                    </div>
+                    <div>
+                        <h4 class="guider-persona-name">Acharya Margdarshak / आचार्य मार्गदर्शक</h4>
+                        <span class="guider-persona-title">3D Historical Guide • ऐतिहासिक मार्गदर्शक</span>
+                    </div>
+                </div>
+
+                <div class="guider-content-body">
+                    <span class="guider-era-pill" id="chroniclesEraGuiderEra">Historical Era</span>
+                    <h3 class="guider-monument-title" id="chroniclesEraGuiderTitle">Landmark Title</h3>
+                    <p class="guider-summary-text" id="chroniclesEraGuiderSummary">Detailed architectural and historical summary...</p>
+                    <p class="guider-history-text" id="chroniclesEraGuiderHistory"></p>
+                    <div class="guider-fact-box" id="chroniclesEraGuiderFact"></div>
+                </div>
+
+                <div class="guider-card-actions">
+                    <button class="guider-audio-btn" id="chroniclesEraVoiceBtn">
+                        <i class="fa-solid fa-headphones"></i> Listen Narration (बोलकर सुनें)
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile & Tablet On-Screen Touch Controls -->
+            <div class="era-touch-controls" id="eraTouchControls">
+                <div class="touch-dpad">
+                    <button type="button" class="touch-dpad-btn up" id="eraBtnUp" aria-label="Move Forward"><i class="fa-solid fa-chevron-up"></i></button>
+                    <div class="touch-dpad-middle">
+                        <button type="button" class="touch-dpad-btn left" id="eraBtnLeft" aria-label="Move Left"><i class="fa-solid fa-chevron-left"></i></button>
+                        <div class="touch-dpad-center"><i class="fa-solid fa-compass"></i></div>
+                        <button type="button" class="touch-dpad-btn right" id="eraBtnRight" aria-label="Move Right"><i class="fa-solid fa-chevron-right"></i></button>
+                    </div>
+                    <button type="button" class="touch-dpad-btn down" id="eraBtnDown" aria-label="Move Backward"><i class="fa-solid fa-chevron-down"></i></button>
+                </div>
+                <div class="touch-action-group">
+                    <button type="button" class="touch-action-btn jump" id="eraBtnJump" aria-label="Jump">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>JUMP</span>
+                    </button>
+                    <button type="button" class="touch-action-btn guide" id="eraBtnGuide" aria-label="Ask Guide">
+                        <i class="fa-solid fa-person-chalkboard"></i>
+                        <span>GUIDE</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+
+    <!-- ================================================= -->
+    <!--     CINEMATIC FULLSCREEN CHRONICLES MAIN MENU     -->
+    <!-- ================================================= -->
+    <div class="chronicles-fullscreen-modal" id="chroniclesMainMenuModal">
+        <div class="chronicles-menu-wrapper">
+            <button class="chronicles-close-round-btn" onclick="document.getElementById('chroniclesMainMenuModal').classList.remove('active')">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="chronicles-menu-header">
+                <h1>Chronicles of Bharat</h1>
+                <div class="menu-subtitle">Explore India's Living Heritage • 3D Historical Worlds</div>
+            </div>
+
+            <div class="chronicles-menu-actions">
+                <button class="chronicles-nav-action-btn primary-action" onclick="if(window.chroniclesHub) window.chroniclesHub.openEraModal('ancient');">
+                    <i class="fa-solid fa-monument"></i>
+                    Ancient History
+                    <small style="display:block; font-size: 0.8rem; font-weight: normal; opacity: 0.9; margin-top: 4px;">Indus Valley • Maurya Empire • Gupta Period</small>
+                </button>
+
+                <button class="chronicles-nav-action-btn" onclick="if(window.chroniclesHub) window.chroniclesHub.openEraModal('medieval');">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Medieval History
+                    <small style="display:block; font-size: 0.78rem; font-weight: normal; color: #f5c342; margin-top: 4px;">Chola • Delhi Sultanate • Mughal • Vijayanagara • Maratha</small>
+                </button>
+
+                <button class="chronicles-nav-action-btn" onclick="if(window.chroniclesHub) window.chroniclesHub.openEraModal('modern');">
+                    <i class="fa-solid fa-flag"></i>
+                    Modern History
+                    <small style="display:block; font-size: 0.78rem; font-weight: normal; color: #f5c342; margin-top: 4px;">Foreign Companies • 1857 Revolt • Gandhi's Era</small>
+                </button>
+            </div>
+
+            <div class="chronicles-menu-footer">
+                <span><i class="fa-solid fa-person-chalkboard"></i> Bilingual Hindi & English Voice Guide enabled</span>
+                <span>Select any era above to enter 3D</span>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ================================================= -->
+    <!--       CINEMATIC CHRONICLES ERA CARDS MODAL        -->
+    <!-- ================================================= -->
+    <div class="chronicles-fullscreen-modal" id="chroniclesEraModal">
+        <div class="chronicles-selection-dialog">
+            <button class="chronicles-close-round-btn" onclick="document.getElementById('chroniclesEraModal').classList.remove('active')">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <div class="selection-dialog-header">
+                <h2>Choose Historical Civilization</h2>
+                <p>Select any civilization to walk through its reconstructed 3D world with your Historical Guider.</p>
+            </div>
+
+            <div class="chronicles-era-grid" id="chroniclesEraModalCards">
+                <!-- Dynamically rendered by chroniclesHub.renderEraModalCards -->
+            </div>
+
+            <a class="chronicles-back-link" onclick="if(window.chroniclesHub) window.chroniclesHub.openMainMenu();">
+                <i class="fa-solid fa-arrow-left"></i> Back to All Historical Eras
+            </a>
+        </div>
+    </div>
+
+    <!-- ================= ERA GATE PUZZLE MODAL ================= -->
+    <div class="modal chronicles-puzzle-modal" id="chroniclesPuzzleModal">
+        <div class="chronicles-puzzle-window">
+            <button class="close-modal-btn" id="chroniclesClosePuzzle">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div id="chroniclesPuzzleContent"></div>
+        </div>
+    </div>
+
+    <!-- ================= CHATBOT ================= -->
+    <div class="chatbot" id="chatbot">
+        <div class="chat-header">
+            <div>
+                <i class="fa-solid fa-robot"></i>
+                <strong>HeritageBot</strong>
+            </div>
+            <button id="closeChat">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+        <div class="chat-messages" id="chatMessages">
+            <div class="bot-message">
+                Hello! 👋 I am HeritageBot.
+                Ask me about Indian history and culture.
+            </div>
+        </div>
+        <div class="quick-questions">
+            <button data-question="Tell me about Indus Valley Civilization">Indus Valley</button>
+            <button data-question="Who was Ashoka?">Ashoka</button>
+            <button data-question="Tell me about Gupta period">Gupta</button>
+        </div>
+        <div class="chat-input">
+            <input type="text" id="chatInput" placeholder="Ask HeritageBot...">
+            <button id="sendChat">
+                <i class="fa-solid fa-paper-plane"></i>
+            </button>
+        </div>
+    </div>
+
+    <button class="floating-chat" id="floatingChat">
+        <i class="fa-solid fa-robot"></i>
+    </button>
+
+    <!-- ================= TOAST ================= -->
+    <div class="heritage-toast" id="heritageToast"></div>
+
+    <!-- ================================================= -->
+    <!--  BHARAT TIME ODYSSEY — 3D HISTORICAL TEMPLE RUN   -->
+    <!-- ================================================= -->
+    <div class="modal bharat-runner-modal" id="bharatRunnerModal">
+        <div class="runner-viewport">
+
+            <!-- 3D Canvas -->
+            <canvas id="bharatRunnerCanvas"></canvas>
+
+            <!-- Top HUD Bar -->
+            <header class="runner-hud-topbar">
+                <div class="hud-left">
+                    <div class="hud-brand">
+                        <i class="fa-solid fa-person-running"></i>
+                        <div>
+                            <h3>Bharat Time Odyssey</h3>
+                            <span class="hud-era-badge" id="runnerHUDEra">Indus Valley</span>
+                        </div>
+                    </div>
+                    <div class="hud-progress-wrap" title="Progress towards next historical era">
+                        <div class="hud-progress-bar" id="runnerHUDEraProgress" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <div class="hud-center">
+                    <div class="hud-metric">
+                        <small>SCORE</small>
+                        <strong id="runnerHUDScore">0</strong>
+                    </div>
+                    <div class="hud-metric">
+                        <small>DISTANCE</small>
+                        <strong id="runnerHUDDistance">0m</strong>
+                    </div>
+                    <div class="hud-metric coins-metric">
+                        <small>COINS</small>
+                        <strong><i class="fa-solid fa-coins"></i> <span id="runnerHUDCoins">0</span></strong>
+                    </div>
+                </div>
+
+                <div class="hud-right">
+                    <div class="hud-active-powerups" id="runnerHUDActivePowerups"></div>
+                    <button class="runner-hud-btn" id="runnerCamToggle" title="Switch Camera View (Classic Chase / Dynamic 3/4 / Front Hero)">
+                        <i class="fa-solid fa-video"></i> <span id="runnerCamModeLabel" style="font-size:0.72rem; font-weight:700; margin-left:4px;">CHASE</span>
+                    </button>
+                    <button class="runner-hud-btn" id="runnerSoundToggle" title="Toggle Sound">
+                        <i class="fa-solid fa-volume-high"></i>
+                    </button>
+                    <button class="runner-hud-btn" id="runnerPauseBtn" title="Pause Game (Esc / P)">
+                        <i class="fa-solid fa-pause"></i>
+                    </button>
+                    <button class="runner-hud-btn exit-btn" id="runnerExitBtn" title="Exit to Website">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Powerup Active Toast -->
+            <div class="runner-powerup-toast" id="runnerPowerupToast"></div>
+
+            <!-- Historical Era Transition Announcement Banner -->
+            <div class="runner-era-banner" id="runnerEraBanner">
+                <div class="era-banner-content">
+                    <span class="era-banner-tag">CIVILIZATION PORTAL UNLOCKED</span>
+                    <h2 id="runnerEraBannerTitle">Indus Valley Civilization</h2>
+                    <div class="era-banner-period" id="runnerEraBannerPeriod">c. 2600 – 1900 BCE</div>
+                    <div class="era-banner-wardrobe" id="runnerEraBannerWardrobe">👘 Era Attire: Harappan Artisan Robes</div>
+                    <p class="era-banner-fact" id="runnerEraBannerFact">Discovering India's ancient road elements...</p>
+                </div>
+            </div>
+
+            <!-- Mobile & Tablet On-Screen Touchpad Controls -->
+            <div class="runner-touch-controls" id="runnerTouchControls">
+                <div class="touch-lateral-controls">
+                    <button class="touch-btn touch-left" id="runnerTouchLeft" aria-label="Move Left">
+                        <i class="fa-solid fa-arrow-left"></i>
+                    </button>
+                    <button class="touch-btn touch-right" id="runnerTouchRight" aria-label="Move Right">
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+                <div class="touch-action-controls">
+                    <button class="touch-btn touch-jump" id="runnerTouchJump" aria-label="Jump">
+                        <i class="fa-solid fa-arrow-up"></i>
+                        <span>JUMP</span>
+                    </button>
+                    <button class="touch-btn touch-slide" id="runnerTouchSlide" aria-label="Slide">
+                        <i class="fa-solid fa-arrow-down"></i>
+                        <span>SLIDE</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- In-Game Pause Modal -->
+            <div class="runner-overlay-modal" id="runnerPauseModal">
+                <div class="runner-dialog-card">
+                    <div class="dialog-icon"><i class="fa-solid fa-circle-pause"></i></div>
+                    <h2>Game Paused</h2>
+                    <p>Take a breath, explorer! Your time-travel runner is on standby.</p>
+                    <div class="dialog-actions">
+                        <button class="primary-btn" id="runnerResumeBtn"><i class="fa-solid fa-play"></i> Resume Running</button>
+                        <button class="secondary-btn" id="runnerRestartBtn"><i class="fa-solid fa-rotate-right"></i> Restart Era</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Game Over Screen -->
+            <div class="runner-overlay-modal" id="runnerGameOverModal">
+                <div class="runner-dialog-card gameover-card">
+                    <div class="dialog-badge" id="runnerNewHighBadge" style="display:none;">🏆 NEW HIGH SCORE!</div>
+                    <h2>Run Concluded!</h2>
+                    <p>Your journey through Indian history has halted.</p>
+                    
+                    <div class="gameover-stats-grid">
+                        <div class="stat-box">
+                            <small>SCORE</small>
+                            <strong id="runnerFinalScore">0</strong>
+                        </div>
+                        <div class="stat-box">
+                            <small>DISTANCE</small>
+                            <strong id="runnerFinalDistance">0m</strong>
+                        </div>
+                        <div class="stat-box coins-box">
+                            <small>EARNED COINS</small>
+                            <strong id="runnerFinalCoins">+0</strong>
+                        </div>
+                        <div class="stat-box">
+                            <small>CIVILIZATION</small>
+                            <strong id="runnerFinalEra">Indus Valley</strong>
+                        </div>
+                    </div>
+
+                    <div class="gameover-highscore-bar">
+                        <span>All-Time High Score: <strong id="runnerFinalHighScore">0</strong></span>
+                    </div>
+
+                    <div class="dialog-actions">
+                        <button class="primary-btn" id="runnerClaimCoinsBtn">
+                            <i class="fa-solid fa-coins"></i> Claim Coins & Return
+                        </button>
+                        <button class="secondary-btn" id="runnerPlayAgainBtn">
+                            <i class="fa-solid fa-arrow-rotate-right"></i> Play Again
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ================= 100% WORKING AUTHENTICATION MODAL ================= -->
+    <div class="modal auth-gateway-modal" id="authModal" aria-hidden="true" role="dialog" aria-labelledby="authModalTitle">
+        <div class="modal-overlay" id="authModalOverlay"></div>
+        <div class="auth-modal-card">
+            <button class="modal-close-btn" id="authModalCloseBtn" aria-label="Close authentication gateway">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Modal Header -->
+            <div class="auth-modal-header">
+                <div class="auth-brand-emblem">
+                    <i class="fa-solid fa-dharmachakra"></i>
+                </div>
+                <h3 id="authModalTitle">HeritageQuest Gateway</h3>
+                <p class="auth-modal-subtitle">Enter the annals of Bharat's living history & sync your dynastic journey</p>
+            </div>
+
+            <!-- Tabs: Sign In / Sign Up / 1-Click Demo -->
+            <div class="auth-tab-bar" role="tablist">
+                <button class="auth-tab-btn active" id="tabSignInBtn" data-tab="signin" role="tab" aria-selected="true">
+                    <i class="fa-solid fa-arrow-right-to-bracket"></i> Sign In
+                </button>
+                <button class="auth-tab-btn" id="tabSignUpBtn" data-tab="signup" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-user-plus"></i> New Explorer
+                </button>
+                <button class="auth-tab-btn" id="tabDemoBtn" data-tab="demo" role="tab" aria-selected="false">
+                    <i class="fa-solid fa-wand-magic-sparkles"></i> 1-Click Demo
+                </button>
+            </div>
+
+            <div class="auth-feedback-banner" id="authFeedbackBanner" style="display:none;"></div>
+
+            <!-- Panel 1: Sign In -->
+            <form class="auth-tab-panel active" id="authSignInPanel" data-panel="signin">
+                <div class="auth-input-group">
+                    <label for="loginIdentifier"><i class="fa-solid fa-user"></i> Username or Email</label>
+                    <div class="auth-input-field">
+                        <i class="fa-solid fa-envelope input-icon"></i>
+                        <input type="text" id="loginIdentifier" placeholder="e.g. aryan_explorer or explorer@bharat.in" required autocomplete="username">
+                    </div>
+                </div>
+
+                <div class="auth-input-group">
+                    <label for="loginPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                    <div class="auth-input-field">
+                        <i class="fa-solid fa-key input-icon"></i>
+                        <input type="password" id="loginPassword" placeholder="••••••••" required autocomplete="current-password">
+                        <button type="button" class="pwd-toggle-btn" id="loginPwdToggle" aria-label="Toggle password visibility">
+                            <i class="fa-solid fa-eye"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="auth-row-options">
+                    <label class="remember-label">
+                        <input type="checkbox" id="loginRememberMe" checked>
+                        <span>Remember my Explorer session</span>
+                    </label>
+                    <a href="javascript:void(0)" class="auth-forgot-link" id="authForgotBtn">Forgot key?</a>
+                </div>
+
+                <button type="submit" class="auth-submit-btn" id="loginSubmitBtn">
+                    <span>Enter Heritage Gateway</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </form>
+
+            <!-- Panel 2: Sign Up (New Explorer Registration) -->
+            <form class="auth-tab-panel" id="authSignUpPanel" data-panel="signup" style="display:none;">
+                <div class="auth-input-group">
+                    <label for="registerName"><i class="fa-solid fa-id-badge"></i> Explorer Call-Sign / Name</label>
+                    <div class="auth-input-field">
+                        <i class="fa-solid fa-signature input-icon"></i>
+                        <input type="text" id="registerName" placeholder="e.g. Kanhaiya or Rajaraja" required autocomplete="name">
+                    </div>
+                </div>
+
+                <div class="auth-input-row">
+                    <div class="auth-input-group">
+                        <label for="registerUsername"><i class="fa-solid fa-at"></i> Username</label>
+                        <div class="auth-input-field">
+                            <i class="fa-solid fa-user input-icon"></i>
+                            <input type="text" id="registerUsername" placeholder="e.g. kanhaiya_08" required autocomplete="username">
+                        </div>
+                    </div>
+                    <div class="auth-input-group">
+                        <label for="registerEmail"><i class="fa-solid fa-envelope"></i> Email</label>
+                        <div class="auth-input-field">
+                            <i class="fa-solid fa-envelope input-icon"></i>
+                            <input type="email" id="registerEmail" placeholder="explorer@heritage.in" required autocomplete="email">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="auth-input-row">
+                    <div class="auth-input-group">
+                        <label for="registerPassword"><i class="fa-solid fa-lock"></i> Password</label>
+                        <div class="auth-input-field">
+                            <i class="fa-solid fa-key input-icon"></i>
+                            <input type="password" id="registerPassword" placeholder="Min. 6 characters" required autocomplete="new-password">
+                        </div>
+                    </div>
+                    <div class="auth-input-group">
+                        <label for="registerConfirmPassword"><i class="fa-solid fa-shield-halved"></i> Confirm Password</label>
+                        <div class="auth-input-field">
+                            <i class="fa-solid fa-check-double input-icon"></i>
+                            <input type="password" id="registerConfirmPassword" placeholder="Re-enter password" required autocomplete="new-password">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Historical Avatar Selection Grid -->
+                <div class="avatar-select-section">
+                    <label class="avatar-section-title">
+                        <i class="fa-solid fa-masks-theater"></i> Choose Your Historical Avatar
+                    </label>
+                    <div class="avatar-options-grid" id="avatarSelectorGrid">
+                        <!-- Rendered by AuthManager -->
+                    </div>
+                    <input type="hidden" id="selectedAvatarId" value="maharaja">
+                </div>
+
+                <button type="submit" class="auth-submit-btn" id="registerSubmitBtn">
+                    <span>Create Explorer Profile</span>
+                    <i class="fa-solid fa-crown"></i>
+                </button>
+            </form>
+
+            <!-- Panel 3: 1-Click Instant Demo Logins -->
+            <div class="auth-tab-panel" id="authDemoPanel" data-panel="demo" style="display:none;">
+                <p class="demo-explainer">
+                    Test the complete authenticated experience in one click with preloaded XP, historical titles, and unlocked badges:
+                </p>
+                <div class="demo-personas-grid">
+                    <div class="demo-persona-card" data-demo="chronicler">
+                        <div class="persona-avatar-col">
+                            <div class="persona-avatar-box maharaja">
+                                <i class="fa-solid fa-crown"></i>
+                            </div>
+                        </div>
+                        <div class="persona-info-col">
+                            <h5>Royal Chronicler</h5>
+                            <span class="persona-tagline">Imperial Durbar Master</span>
+                            <div class="persona-badges-row">
+                                <span class="badge-mini"><i class="fa-solid fa-star"></i> Lvl 5</span>
+                                <span class="badge-mini"><i class="fa-solid fa-bolt"></i> 540 XP</span>
+                                <span class="badge-mini"><i class="fa-solid fa-coins"></i> 320 Coins</span>
+                            </div>
+                        </div>
+                        <button type="button" class="demo-select-btn" data-demo="chronicler">
+                            <span>Sign In</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="demo-persona-card" data-demo="scholar">
+                        <div class="persona-avatar-col">
+                            <div class="persona-avatar-box scholar">
+                                <i class="fa-solid fa-graduation-cap"></i>
+                            </div>
+                        </div>
+                        <div class="persona-info-col">
+                            <h5>Vedic Scholar</h5>
+                            <span class="persona-tagline">Nalanda Mahavihara Acharya</span>
+                            <div class="persona-badges-row">
+                                <span class="badge-mini"><i class="fa-solid fa-star"></i> Lvl 3</span>
+                                <span class="badge-mini"><i class="fa-solid fa-bolt"></i> 310 XP</span>
+                                <span class="badge-mini"><i class="fa-solid fa-coins"></i> 180 Coins</span>
+                            </div>
+                        </div>
+                        <button type="button" class="demo-select-btn" data-demo="scholar">
+                            <span>Sign In</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+
+                    <div class="demo-persona-card" data-demo="artisan">
+                        <div class="persona-avatar-col">
+                            <div class="persona-avatar-box artisan">
+                                <i class="fa-solid fa-hammer"></i>
+                            </div>
+                        </div>
+                        <div class="persona-info-col">
+                            <h5>Harappan Pioneer</h5>
+                            <span class="persona-tagline">Bronze Age Master Builder</span>
+                            <div class="persona-badges-row">
+                                <span class="badge-mini"><i class="fa-solid fa-star"></i> Lvl 2</span>
+                                <span class="badge-mini"><i class="fa-solid fa-bolt"></i> 160 XP</span>
+                                <span class="badge-mini"><i class="fa-solid fa-coins"></i> 90 Coins</span>
+                            </div>
+                        </div>
+                        <button type="button" class="demo-select-btn" data-demo="artisan">
+                            <span>Sign In</span> <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Footer note -->
+            <div class="auth-modal-footer">
+                <span class="security-note"><i class="fa-solid fa-shield-halved"></i> 100% Secure Heritage Session &bull; Client & Cloud Sync Enabled</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= EXPLORER PASSPORT MODAL ================= -->
+    <div class="modal user-passport-modal" id="userPassportModal" aria-hidden="true" role="dialog">
+        <div class="modal-overlay" id="passportModalOverlay"></div>
+        <div class="passport-modal-card">
+            <button class="modal-close-btn" id="passportModalCloseBtn" aria-label="Close Explorer Passport">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Passport Cover / Header -->
+            <div class="passport-header">
+                <div class="passport-crest">
+                    <i class="fa-solid fa-dharmachakra"></i>
+                </div>
+                <h4>HERITAGEQUEST OFFICIAL EXPLORER PASSPORT</h4>
+                <span class="passport-subtitle">National Archives of Indian History & Civilizations</span>
+            </div>
+
+            <!-- Identity Body -->
+            <div class="passport-body">
+                <div class="passport-profile-row">
+                    <div class="passport-avatar-box">
+                        <img class="passport-avatar-img" id="passportAvatarImg" src="" alt="Explorer Avatar">
+                        <span class="passport-level-tag" id="passportLevelTag">Lvl 1</span>
+                    </div>
+                    <div class="passport-details-col">
+                        <h3 id="passportName">Explorer</h3>
+                        <div class="passport-meta-tags">
+                            <span class="meta-tag rank" id="passportRank">Novice Explorer</span>
+                            <span class="meta-tag id" id="passportUserIdTag">#EXP-001</span>
+                            <span class="meta-tag date" id="passportDateJoined">Joined: 2026</span>
+                        </div>
+                        <p class="passport-bio" id="passportBio">Honorary explorer traveling across India's 9 historical civilizations.</p>
+                    </div>
+                </div>
+
+                <!-- XP & Progression Gauges -->
+                <div class="passport-stats-grid">
+                    <div class="passport-stat-card">
+                        <div class="stat-icon xp"><i class="fa-solid fa-bolt"></i></div>
+                        <div class="stat-info">
+                            <small>TOTAL XP</small>
+                            <strong id="passportXP">120</strong>
+                            <span class="stat-sub" id="passportNextLevelInfo">80 XP to Next Level</span>
+                        </div>
+                    </div>
+                    <div class="passport-stat-card">
+                        <div class="stat-icon coins"><i class="fa-solid fa-coins"></i></div>
+                        <div class="stat-info">
+                            <small>HERITAGE COINS</small>
+                            <strong id="passportCoins">50</strong>
+                            <span class="stat-sub">Spend in 3D Runner & Games</span>
+                        </div>
+                    </div>
+                    <div class="passport-stat-card">
+                        <div class="stat-icon games"><i class="fa-solid fa-gamepad"></i></div>
+                        <div class="stat-info">
+                            <small>GAMES PLAYED</small>
+                            <strong id="passportGamesPlayed">0</strong>
+                            <span class="stat-sub" id="passportWinRate">Win Rate: 0%</span>
+                        </div>
+                    </div>
+                    <div class="passport-stat-card">
+                        <div class="stat-icon streak"><i class="fa-solid fa-fire"></i></div>
+                        <div class="stat-info">
+                            <small>CURRENT STREAK</small>
+                            <strong id="passportStreak">0</strong>
+                            <span class="stat-sub" id="passportBestStreak">Best: 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unlocked Badges Gallery -->
+                <div class="passport-badges-section">
+                    <h5><i class="fa-solid fa-medal"></i> Unlocked Historical Honors & Badges</h5>
+                    <div class="passport-badges-list" id="passportBadgesList">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="passport-actions-row">
+                    <button type="button" class="primary-btn" id="passportPlayRunnerBtn">
+                        <i class="fa-solid fa-person-running"></i> Play Time Runner 3D
+                    </button>
+                    <button type="button" class="secondary-btn" id="passportEditProfileBtn">
+                        <i class="fa-solid fa-user-pen"></i> Edit Profile
+                    </button>
+                    <button type="button" class="logout-link-btn" id="passportLogoutBtn">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i> Log Out
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= EDIT PROFILE & AVATAR MODAL ================= -->
+    <div class="modal edit-profile-modal" id="editProfileModal" aria-hidden="true" role="dialog">
+        <div class="modal-overlay" id="editModalOverlay"></div>
+        <div class="edit-modal-card">
+            <button class="modal-close-btn" id="editModalCloseBtn" aria-label="Close edit profile modal">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="edit-modal-header">
+                <div class="edit-icon-box"><i class="fa-solid fa-user-pen"></i></div>
+                <h4>Edit Explorer Profile</h4>
+                <p>Customize your call-sign and historical avatar persona</p>
+            </div>
+            <form id="editProfileForm">
+                <div class="auth-input-group">
+                    <label for="editDisplayName"><i class="fa-solid fa-signature"></i> Explorer Call-Sign / Name</label>
+                    <div class="auth-input-field">
+                        <i class="fa-solid fa-user input-icon"></i>
+                        <input type="text" id="editDisplayName" required maxlength="30">
+                    </div>
+                </div>
+                <div class="avatar-select-section">
+                    <label class="avatar-section-title"><i class="fa-solid fa-masks-theater"></i> Choose Avatar</label>
+                    <div class="avatar-options-grid" id="editAvatarGrid">
+                        <!-- Populated by JS -->
+                    </div>
+                    <input type="hidden" id="editSelectedAvatarId" value="maharaja">
+                </div>
+                <div class="dialog-actions">
+                    <button type="submit" class="primary-btn" id="saveProfileBtn">
+                        <i class="fa-solid fa-check"></i> Save Changes
+                    </button>
+                    <button type="button" class="secondary-btn" id="cancelEditProfileBtn">
+                        Cancel
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- ================= CORE SCRIPTS ================= -->
+    <script src="js/chroniclesGuiderData.js?v=2.1"></script>
+    <script src="js/cholaData.js?v=2.1"></script>
+    <script src="js/cholaWorld.js?v=2.1"></script>
+    <script src="js/cholaGame.js?v=2.1"></script>
+    <script src="js/chroniclesGame.js?v=2.1"></script>
+    <script src="js/chroniclesEra3D.js?v=2.1"></script>
+    <script src="js/chroniclesHub.js?v=2.1"></script>
+    <script src="js/bharatRunnerData.js?v=2.2"></script>
+    <script src="js/bharatRunnerGame.js?v=2.2"></script>
+    <script src="script.js?v=2.1"></script>
+</body>
+
+</html>
